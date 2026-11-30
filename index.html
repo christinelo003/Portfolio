@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christine Lo — Portfolio</title>
 <meta name="description" content="Christine Lo, UX Researcher &amp; Product Builder. Through mixed-methods research, I turn behavioral insights into intuitive &amp; human-centered design.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <!-- Fonts load from Google Fonts; the page still works offline with system fallbacks. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,9 +172,13 @@
   .email-chip.is-copied .email-hint { background: var(--nav); border-color: var(--nav); color: #fff; }
 
   .rail-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     text-decoration: none;
     color: var(--nav-quiet);
   }
+  .rail-bunny { flex: none; display: block; }
   .rail-name:hover { color: var(--nav); }
   .rail-nav { margin-top: 30vh; }
   .rail-nav li + li { margin-top: 6px; }
@@ -959,7 +965,14 @@
 
   <!-- ============ Navigation (side rail on desktop, top bar on mobile) ============ -->
   <header class="rail">
-    <a class="rail-name" href="#work">Christine Lo</a>
+    <a class="rail-name" href="#work">
+      <svg class="rail-bunny" viewBox="0 0 11 11" width="22" height="22" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+        <path fill="#FBFBFA" d="M3 1h2v1h-2zM6 1h2v1h-2zM3 2h2v1h-2zM6 2h2v1h-2zM3 3h2v1h-2zM6 3h2v1h-2zM2 4h7v1h-7zM1 5h9v1h-9zM1 6h2v1h-2zM4 6h3v1h-3zM8 6h2v1h-2zM1 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM1 8h1v1h-1zM4 8h3v1h-3zM9 8h1v1h-1zM2 9h7v1h-7z"/>
+        <path fill="#EBA6BF" d="M2 7h1v1h-1zM8 7h1v1h-1zM2 8h2v1h-2zM7 8h2v1h-2z"/>
+        <path fill="#7B6CC9" d="M3 0h2v1h-2zM6 0h2v1h-2zM2 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM0 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM9 9h1v1h-1zM2 10h7v1h-7z"/>
+      </svg>
+      <span>Christine Lo</span>
+    </a>
     <nav class="rail-nav" id="main-nav" aria-label="Pages">
       <ul>
         <li><a href="#work">Work</a></li>
@@ -980,6 +993,7 @@
     <div class="rail-contact-wrap">
     <ul class="rail-contact" aria-label="Contact">
       <li><a href="https://www.linkedin.com/in/christine-lo0618/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=E0Tc4YUAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
       <li>
         <!-- Shows "Email"; hovering expands it to the address, and clicking copies it.
              The address is put together by the script from these two parts, so it is not written out in the page. -->
@@ -1907,6 +1921,7 @@
     <footer class="foot">
       <ul class="elsewhere" aria-label="Contact">
       <li><a href="https://www.linkedin.com/in/christine-lo0618/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=E0Tc4YUAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
       <li>
         <!-- Shows "Email"; hovering expands it to the address, and clicking copies it.
              The address is put together by the script from these two parts, so it is not written out in the page. -->
