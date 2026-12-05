@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christine Lo — Portfolio</title>
-<meta name="description" content="Christine Lo, UX Researcher &amp; Product Builder. Through mixed-methods research, I turn behavioral insights into intuitive &amp; human-centered design.">
+<meta name="description" content="Christine Lo, UX Researcher &amp; Product Builder. Crafting human-centered experiences grounded in research and behavioral insights.">
 <link rel="canonical" href="https://christinelo.com/">
 
 <!-- Link previews (LinkedIn, Slack, iMessage, X) -->
@@ -12,11 +12,11 @@
 <meta property="og:url" content="https://christinelo.com/">
 <meta property="og:site_name" content="Christine Lo">
 <meta property="og:title" content="Christine Lo — UX Researcher &amp; Product Builder">
-<meta property="og:description" content="Through mixed-methods research, I turn behavioral insights into intuitive &amp; human-centered design.">
+<meta property="og:description" content="Crafting human-centered experiences grounded in research and behavioral insights.">
 <meta property="og:image" content="https://christinelo.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Christine Lo's portfolio: UX Researcher &amp; Product Builder">
+<meta property="og:image:alt" content="Christine Lo's portfolio: About me">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Christine Lo">
 
@@ -284,24 +284,42 @@
   .intro h1 {
     font-family: var(--sans);
     font-weight: 400;
-    font-size: clamp(1.4rem, 2.56vw, 2rem);   /* same size as the About and Resume page titles */
-    line-height: 1.15;
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);   /* about 1.4x the sentence below, so the role reads as the headline */
+    line-height: 1.1;
     letter-spacing: -0.025em;
     text-wrap: balance;
     width: fit-content;
     max-width: 100%;
   }
   .intro .lede {
-    margin-top: clamp(16px, 2vw, 24px);
-    font-size: clamp(1rem, 1.36vw, 1.35rem);
-    line-height: 1.4;
-    letter-spacing: -0.012em;
+    margin-top: clamp(10px, 1.2vw, 16px);
+    font-size: clamp(1.4rem, 2.56vw, 2rem);   /* same size as the About and Resume page titles */
+    line-height: 1.25;
+    letter-spacing: -0.025em;
     color: var(--text);
-    max-width: 34em;
-    text-wrap: balance;
   }
-  /* On desktop-width windows the sentence stays on one line */
-  @media (min-width: 1140px) { .intro .lede { white-space: nowrap; max-width: none; } }
+  @media (max-width: 640px) { .lede-break { display: none; } }
+
+  /* Rotating words: each word slides up and out as the next slides up into place */
+  .rot {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+    height: 1lh;
+    clip-path: inset(0 -1em);                       /* hide words above and below; never trim their sides */
+    padding-bottom: .12em; margin-bottom: -.12em;   /* room for descenders (g, y) */
+    color: var(--nav);
+    transition: width .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .rot > span { display: block; white-space: nowrap; }
+  .rot > span + span { display: none; }                 /* before the script runs: first word only */
+  .rot.is-ready > span {
+    display: block; position: absolute; left: 0; top: 0;
+    transform: translateY(105%); opacity: 0;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .35s ease;
+  }
+  .rot.is-ready > span.is-in  { transform: none; opacity: 1; }
+  .rot.is-ready > span.is-out { transform: translateY(-105%); opacity: 0; }
 
   /* ---------- Work ---------- */
   .work-pubs { margin-top: clamp(40px, 6vw, 72px); padding-top: clamp(36px, 5vw, 56px); border-top: 1px solid var(--line); }
@@ -409,10 +427,11 @@
   .insights.pmt-findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pmt-findings strong { display: block; text-wrap: balance; }
   .pmt-findings p { text-wrap: pretty; max-width: none; }
+  .pmt-findings .insight-tag { color: #EF8A8A; }   /* pastel red, a soft take on Pop Mart's red */
   .pmt-rewards { margin-top: clamp(32px, 4.5vw, 52px); align-items: center; }
   .pmt-rewards .split-art { text-align: center; }
   .pmt-rewards .phone { --w: clamp(180px, 18vw, 230px); margin-bottom: 0; }
-  .pmt-rewards figcaption { max-width: 300px; margin: 14px auto 0; }
+  .pmt-rewards figcaption { max-width: 280px; margin: 28px auto 0; font-size: 12.5px; line-height: 1.5; }
   /* Competitive analysis matrix: icon + word in every cell, so meaning never rests on color alone */
   .cm-wrap { margin-top: 20px; overflow-x: auto; }
   .cm { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; background: var(--sheet); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
@@ -439,6 +458,13 @@
   .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
   .cover-mac .macbook { width: 86%; margin: 0; }
   .cover-mac .macbook:hover { transform: none; }
+  /* Get a Room cover: the animated map sits exactly over the screenshot's map (measured on the 1800 x 1021 screenshot:
+     map at x 862-1781, y 18-1001, corner radius 20). The animation is the whole site, so it's enlarged and shifted
+     to show only its map (x 331-890, y 5-458 of 900 x 466), centred. */
+  .gar-screen { position: relative; display: block; }
+  .gar-map { position: absolute; left: 47.889%; top: 1.763%; width: 51.111%; height: 96.376%; overflow: hidden; border-radius: 2.17% / 2.03%; background: #2B2E37; }
+  .macbook-lid .gar-map img { position: absolute; max-width: none; width: 212.03%; height: 102.64%; left: -93.95%; top: -1.1%; border-radius: 0; }
+  @media (prefers-reduced-motion: reduce) { .gar-map { display: none; } }   /* the still screenshot instead */
 
   /* The cursor is a lilac dot (mouse and trackpad only; touch screens are unchanged).
      It stays a solid dot over links and buttons, becomes a caret over other text,
@@ -484,6 +510,18 @@
   .cover-trio .phone { width: 29%; margin: 0 -1.5%; padding: 1%; border-radius: 15% / 6.8%; container-type: inline-size; }
   .cover-trio .phone:nth-child(2) { width: 40%; padding: 1.4%; z-index: 1; }
   .cover-trio .phone img { display: block; width: 100%; height: auto; border-radius: 13cqw; }
+  /* Sleepmax cover: the centre phone plays the real prototype in demo mode (sleepmax.html?demo) over its still screen */
+  .cover-solo { position: relative; }
+  .cover-solo .cam {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    transform-origin: 50% 50%;
+    transition: transform 1.1s cubic-bezier(.65, 0, .35, 1);
+  }
+  .cover-solo .cam .phone { width: 45%; margin: 0; padding: 1.6%; z-index: auto; }
+  @media (max-width: 640px) { .cover-solo .cam .phone { width: 30%; } }
+  .live-screen { position: absolute; overflow: hidden; background: #0E1A38; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+  .live-screen.is-on { opacity: 1; }
+  .live-screen iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #0E1A38; }
 
   /* Off-grid cover: a wall of small phones in staggered, tilted columns that bleed past the tile's edges.
      Screens repeat; data-screen picks which one (0 = first in the reel). */
@@ -1424,8 +1462,16 @@
     <div class="view" data-view="work" data-title="Work">
 
     <section class="intro" aria-label="Introduction">
-      <h1>UX Researcher &amp; Product Builder</h1>
-      <p class="lede" id="lede">Through mixed-methods research, I turn behavioral insights into intuitive &amp; human-centered design.</p>
+      <!-- The words in each .rot swap upward every 2.5 seconds. To change them, edit the <span>s inside .rot
+           and the matching hidden sentence for screen readers. -->
+      <h1>
+        <span class="visually-hidden">UX Researcher &amp; Product Builder</span>
+        <span class="rot" aria-hidden="true"><span>UX Researcher</span><span>Product Builder</span></span>
+      </h1>
+      <p class="lede" id="lede">
+        <span class="visually-hidden">Crafting human-centered experiences grounded in research, behavioral insights, and thoughtful reasoning.</span>
+        <span aria-hidden="true">Crafting human-centered experiences <br class="lede-break">grounded in <span class="rot"><span>research</span><span>behavioral insights</span><span>thoughtful reasoning</span></span>.</span>
+      </p>
     </section>
 
     <section class="block work-list" aria-label="Selected case studies">
@@ -1436,7 +1482,7 @@
           <a href="#handing-back-control">
             <div class="cover cover-photo"><img src="images/img-05-3184f6e470.webp" width="1000" height="563" alt=""></div>
             <h3>Handing Back Control</h3>
-            <p>How do an AI’s role, multimodal cues, and a driver’s emotional state shape takeovers in automated vehicles?</p>
+            <p>Designing safer handoffs: how AI roles, multimodal cues, and emotion shape driver takeovers in automated vehicles.</p>
             <ul class="tags">
               <li>2025-2026</li><li>Human Factors</li><li>Controlled Experiment</li><li>UX Research</li>
             </ul>
@@ -1444,10 +1490,28 @@
         </li>
 
         <li class="case">
+          <a href="#pop-mart-trade">
+            <!-- Cover: one phone that plays the prototype's self-running demo (data-live; see the script
+                 "Cover demos"). .cam is the camera that zooms in on each feature. Until the demo loads, the phone
+                 shows a still screen copied from the case study's reel (data-screen 0 = first screen). -->
+            <div class="cover cover-tall fill-pop cover-trio cover-solo" data-screens-from="poptrade-reel">
+              <div class="cam">
+                <div class="phone phone-still" data-screen="0" data-live="pop%20mart%20trade%20hub/popmart_trade_hub.html?demo" data-live-key="pmt-demo"></div>
+              </div>
+            </div>
+            <h3>Pop Mart Trade</h3>
+            <p>Making figurine trading easy and safe for Pop Mart collectors.</p>
+            <ul class="tags">
+              <li>2026</li><li>UI/UX Design</li><li>Product Management</li><li>Concept</li><li>Mobile</li>
+            </ul>
+          </a>
+        </li>
+
+        <li class="case">
           <a href="#wheelchair-alerts">
             <div class="cover cover-photo cover-wheel"><img src="images/img-06-7a62ad2e7a.webp" alt="Power wheelchair fitted with seatback and wristband tactors, shown with sample verbal alerts and vibration placements"></div>
-            <h3>How Should an Obstacle Alert be Communicated to Wheelchair Users?</h3>
-            <p>Testing vibrational and verbal alerts for AI-powered wheelchair navigation.</p>
+            <h3>Sensing the Path Ahead</h3>
+            <p>Designing vibrational and verbal obstacle alerts for AI-powered wheelchair navigation.</p>
             <ul class="tags">
               <li>2025-2026</li><li>Human Factors</li><li>Accessibility Design</li><li>UX Research</li>
             </ul>
@@ -1455,33 +1519,17 @@
         </li>
 
         <li class="case">
-          <a href="#sleepmax">
-            <!-- Cover: three phones, the middle one largest. The script copies the screens from the case study's
-                 reel (#sleepmax-reel); data-screen picks which one (0 = first screen in the reel). -->
-            <div class="cover cover-tall fill-iris cover-trio" data-screens-from="sleepmax-reel">
-              <div class="phone phone-still" data-screen="2"></div>
-              <div class="phone phone-still" data-screen="0"></div>
-              <div class="phone phone-still" data-screen="3"></div>
-            </div>
-            <h3 class="one-line">Sleepmax: It's all about sleep cycles</h3>
-            <p>A sleep wellness app that helps busy students get better rest by timing bedtimes and alarms around natural sleep cycles.</p>
-            <ul class="tags tags-one-line">
-              <li>2025</li><li>UI/UX Design</li><li>Quant/Qual Research</li><li>Mobile</li><li>End-to-end</li>
-            </ul>
-          </a>
-        </li>
-
-        <li class="case">
           <a href="#get-a-room">
-            <!-- Cover: the same MacBook mockup as the case study's Overview (image reused from #gar-main). -->
+            <!-- Cover: the same MacBook mockup as the case study's Overview (image reused from #gar-main), with the
+                 map half playing the pin-clustering animation from Key Features (img-26), cropped to the map. -->
             <div class="cover fill-sky cover-mac">
               <div class="macbook">
-                <span class="macbook-lid"><img data-copy-src="gar-main" alt=""></span>
+                <span class="macbook-lid"><span class="gar-screen"><img data-copy-src="gar-main" alt=""><span class="gar-map" aria-hidden="true"><img src="images/img-26-53be289677.webp" alt="" loading="lazy"></span></span></span>
                 <span class="macbook-base"></span>
               </div>
             </div>
-            <h3>Get a Room: UC Berkeley empty classroom finder</h3>
-            <p>A website that helps UC Berkeley students find empty classrooms to study in, using an interactive 3D campus map that shows which rooms are free and for how long.</p>
+            <h3>Get a Room</h3>
+            <p>Helping Berkeley students find hidden study spots with an interactive 3D campus map.</p>
             <ul class="tags">
               <li>2026</li><li>UI/UX Design</li><li>UX Research</li><li>Web</li>
             </ul>
@@ -1489,21 +1537,19 @@
         </li>
 
         <li class="case">
-          <a href="#pop-mart-trade">
-            <!-- Cover: five phones from the case study's reel (#poptrade-reel) in tilted, staggered columns that
-                 bleed past the tile's edges. data-screen picks which screen (0 = first in the reel). -->
-            <div class="cover cover-tall fill-pop cover-trio cover-scatter" data-screens-from="poptrade-reel">
-              <div class="scatter">
-                <div class="scatter-col"><div class="phone phone-still" data-screen="1"></div><div class="phone phone-still" data-screen="3"></div><div class="phone phone-still" data-screen="6"></div></div>
-                <div class="scatter-col"><div class="phone phone-still" data-screen="5"></div><div class="phone phone-still" data-screen="0"></div><div class="phone phone-still" data-screen="8"></div></div>
-                <div class="scatter-col"><div class="phone phone-still" data-screen="4"></div><div class="phone phone-still" data-screen="2"></div><div class="phone phone-still" data-screen="7"></div></div>
-                <div class="scatter-col"><div class="phone phone-still" data-screen="6"></div><div class="phone phone-still" data-screen="1"></div><div class="phone phone-still" data-screen="3"></div></div>
+          <a href="#sleepmax">
+            <!-- Cover: one phone that plays the prototype's self-running demo (data-live; see the script
+                 "Cover demos"). .cam is the camera that zooms in on each feature. Until the demo loads,
+                 the phone shows a still screen copied from the case study's reel (data-screen 0 = first screen). -->
+            <div class="cover cover-tall fill-iris cover-trio cover-solo" data-screens-from="sleepmax-reel">
+              <div class="cam">
+                <div class="phone phone-still" data-screen="0" data-live="sleepmax/sleepmax.html?demo" data-live-key="sleepmax-demo"></div>
               </div>
             </div>
-            <h3>Pop Mart Trade</h3>
-            <p>A trading hub for Pop Mart collectors to trade duplicates or unwanted figures easily and safely.</p>
-            <ul class="tags">
-              <li>2026</li><li>UI/UX Design</li><li>Product Management</li><li>Market Research</li><li>Mobile</li>
+            <h3 class="one-line">Sleepmax</h3>
+            <p>Helping busy students maximize sleep quality using science-based natural sleep cycles.</p>
+            <ul class="tags tags-one-line">
+              <li>2025</li><li>UI/UX Design</li><li>Quant/Qual Research</li><li>Mobile</li><li>End-to-end</li>
             </ul>
           </a>
         </li>
@@ -1529,7 +1575,7 @@
     <div class="view study" data-view="sleepmax" data-title="Sleepmax">
       <section class="block step" data-step="overview" data-label="Overview">
         <h2 class="case-title">Sleepmax</h2>
-        <p class="case-sub">It's all about sleep cycles.</p>
+        <p class="case-sub">Helping busy students maximize sleep quality using science-based natural sleep cycles.</p>
         <dl class="facts case-facts">
           <dt>Role</dt>         <dd>Product + UI/UX Designer, UX Researcher</dd>
           <dt>Timeline</dt>     <dd>March – May 2026 (8 weeks)</dd>
@@ -1802,7 +1848,7 @@
 
       <nav class="pager" aria-label="More work">
         <a href="#work"><span>Back to</span>All work</a>
-        <a class="pager-next" href="#get-a-room"><span>Next case study</span>Get a Room</a>
+        <a class="pager-next" href="#handing-back-control"><span>Next case study</span>Handing Back Control</a>
       </nav>
     </div>
 
@@ -1811,7 +1857,7 @@
     <div class="view study" data-view="get-a-room" data-title="Get a Room">
       <section class="block step" data-step="overview" data-label="Overview">
         <h2 class="case-title">Get a Room</h2>
-        <p class="case-sub">UC Berkeley Empty Classroom Finder</p>
+        <p class="case-sub">Helping Berkeley students find hidden study spots with an interactive 3D campus map.</p>
         <dl class="facts case-facts">
           <dt>Role</dt>         <dd>UI/UX Designer, UX Researcher</dd>
           <dt>Team</dt>         <dd>2 Software Engineers, 1 UX Designer/Researcher (Me)</dd>
@@ -1937,7 +1983,7 @@
 
       <nav class="pager" aria-label="More work">
         <a href="#work"><span>Back to</span>All work</a>
-        <a class="pager-next" href="#pop-mart-trade"><span>Next case study</span>Pop Mart Trade</a>
+        <a class="pager-next" href="#sleepmax"><span>Next case study</span>Sleepmax</a>
       </nav>
     </div>
 
@@ -1945,8 +1991,8 @@
          One scrolling page; the left navigation lists whatever <section class="step"> blocks are here. -->
     <div class="view study" data-view="handing-back-control" data-title="Handing Back Control">
       <section class="block step" data-step="overview" data-label="Overview">
-        <h2 class="case-title">Handing Back Control:</h2>
-        <p class="case-sub case-question">How do an AI’s role, multimodal cues, and a driver’s emotional state shape takeovers in autonomous vehicles?</p>
+        <h2 class="case-title">Handing Back Control</h2>
+        <p class="case-sub">Designing safer handoffs: how AI roles, multimodal cues, and emotion shape driver takeovers in automated vehicles.</p>
         <dl class="facts case-facts">
           <dt>Role</dt>     <dd>Lead Researcher, Co-author</dd>
           <dt>Timeline</dt> <dd>September 2025 - February 2026</dd>
@@ -2218,17 +2264,17 @@
 
       <nav class="pager" aria-label="More work">
         <a href="#work"><span>Back to</span>All work</a>
-        <a class="pager-next" href="#wheelchair-alerts"><span>Next case study</span>Wheelchair Obstacle Alerts</a>
+        <a class="pager-next" href="#pop-mart-trade"><span>Next case study</span>Pop Mart Trade</a>
       </nav>
     </div>
 
     <!-- ============ Case study: Wheelchair Obstacle Alerts ============
          One scrolling page; the left navigation lists whatever <section class="step"> blocks are here.
          Anything in <span class="ph"> is a placeholder waiting for real content. -->
-    <div class="view study" data-view="wheelchair-alerts" data-title="Wheelchair Obstacle Alerts">
+    <div class="view study" data-view="wheelchair-alerts" data-title="Sensing the Path Ahead">
       <section class="block step" data-step="overview" data-label="Overview">
-        <h2 class="case-title">How Should an Obstacle Alert be Communicated to Wheelchair Users?</h2>
-        <p class="case-sub case-question">Testing Vibrational and Verbal Alerts for AI-Powered Wheelchair&nbsp;Navigation</p>
+        <h2 class="case-title">Sensing the Path Ahead</h2>
+        <p class="case-sub">Designing vibrational and verbal obstacle alerts for AI-powered wheelchair navigation.</p>
         <dl class="facts case-facts">
           <dt>Role</dt>     <dd>Data Collector, Research&nbsp;Assistant</dd>
           <dt>Timeline</dt> <dd>Fall 2025 - Spring&nbsp;2026</dd>
@@ -2383,7 +2429,7 @@
 
       <nav class="pager" aria-label="More work">
         <a href="#work"><span>Back to</span>All work</a>
-        <a class="pager-next" href="#sleepmax"><span>Next case study</span>Sleepmax</a>
+        <a class="pager-next" href="#get-a-room"><span>Next case study</span>Get a Room</a>
       </nav>
     </div>
 
@@ -2393,7 +2439,7 @@
     <div class="view study" data-view="pop-mart-trade" data-title="Pop Mart Trade">
       <section class="block step" data-step="overview" data-label="Overview">
         <h2 class="case-title">Pop Mart Trade</h2>
-        <p class="case-sub">A trading hub for Pop Mart collectors to trade duplicates or unwanted figures easily and safely</p>
+        <p class="case-sub">Making figurine trading easy and safe for Pop Mart collectors.</p>
         <dl class="facts case-facts">
           <dt>Role</dt>         <dd>Product Manager, UI/UX Designer, UX Researcher</dd>
           <dt>Timeline</dt>     <dd>Fall 2026</dd>
@@ -2441,7 +2487,7 @@
             <p>Pop Mart already runs a points system that collectors use to unlock hints and elimination clues before buying a figure. That gave me a way to connect trading back to purchasing.</p>
           </div>
           <figure class="split-art">
-            <div class="phone phone-still"><img src="images/img-41-d7c36faf15.webp" alt="Pop Now in the POP MART app: a blind box with a Box Status grid, Hint Card and Shake for Hints buttons, and figures marked NOT ME"></div>
+            <div class="phone phone-still"><img src="images/img-41-hint-screen.webp" alt="Pop Now in the POP MART app: a blind box with a Box Status grid, Hint Card and Shake for Hints buttons, and figures marked NOT ME"></div>
             <figcaption>Pop Now in the POP MART app: hint cards rule figures out before buying. Screenshot from the POP MART App Store listing.</figcaption>
           </figure>
         </div>
@@ -2647,7 +2693,7 @@
 
       <nav class="pager" aria-label="More work">
         <a href="#work"><span>Back to</span>All work</a>
-        <a class="pager-next" href="#handing-back-control"><span>Next case study</span>Handing Back Control</a>
+        <a class="pager-next" href="#wheelchair-alerts"><span>Next case study</span>Sensing the Path Ahead</a>
       </nav>
     </div>
 
@@ -2814,6 +2860,54 @@
 </div>
 
 <script>
+  // Intro: swap the words in each .rot upward every 2.5 seconds (held still for reduced motion)
+  (function () {
+    var rots = Array.prototype.slice.call(document.querySelectorAll('.intro .rot'));
+    if (!rots.length) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var state = rots.map(function (rot) {
+      var words = Array.prototype.slice.call(rot.children);
+      rot.classList.add('is-ready');
+      words[0].classList.add('is-in');
+      return { rot: rot, words: words, i: 0 };
+    });
+    // layout width (offsetWidth), so the page's fade-in zoom can't shrink it
+    function size(st) { st.rot.style.width = st.words[st.i].offsetWidth + 2 + 'px'; }
+    function sizeAll() { state.forEach(size); }
+    // Re-measure without animating (first load, web font arriving, window resizing); only swaps animate
+    function snapAll() {
+      rots.forEach(function (r) { r.style.transition = 'none'; });
+      sizeAll();
+      void document.body.offsetWidth;
+      rots.forEach(function (r) { r.style.transition = ''; });
+    }
+    snapAll();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(snapAll);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { requestAnimationFrame(snapAll); });
+      state.forEach(function (st) { st.words.forEach(function (w) { ro.observe(w); }); });
+    } else window.addEventListener('resize', snapAll);
+    if (still) return;
+    function swap(st) {
+      if (document.hidden) return;
+      var prev = st.words[st.i];
+      st.i = (st.i + 1) % st.words.length;
+      var next = st.words[st.i];
+      next.style.transition = 'none';                    // park the next word below, without animating
+      next.className = '';
+      void next.offsetWidth;
+      next.style.transition = '';
+      prev.className = 'is-out';
+      next.className = 'is-in';
+      size(st);
+    }
+    // Each line runs on its own 2.5-second clock; the sentence starts 0.8 seconds after the heading,
+    // so the two never swap at the same moment.
+    state.forEach(function (st, k) {
+      setTimeout(function () { setInterval(function () { swap(st); }, 2500); }, k * 800);
+    });
+  })();
+
   // Current year in the footer
   Array.prototype.forEach.call(document.querySelectorAll('.js-year'), function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -3126,6 +3220,80 @@
       phone.appendChild(img);
     });
   });
+
+  // Cover demos: a cover element with data-live plays that page on top of its still screenshot.
+  //   data-live        the page to play (the Sleepmax and Pop Mart prototypes run a self-running ?demo mode)
+  //   data-live-width  the width the page is laid out at before it's scaled to fit (default 390, a phone)
+  //   data-live-key    for the prototype demos: the name their messages use. They say when they're ready, and
+  //                    where the cover's camera (.cam) should zoom; the cover tells them to play or pause.
+  // Each loads once its tile is near the screen, demos pause when scrolled away or on another page, and the
+  // still screenshot stays for anyone who prefers reduced motion. Clicks pass through to the tile's link.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.cover [data-live]'), function (host) {
+      var img = host.querySelector('img');
+      if (!img) return;
+      var url = host.getAttribute('data-live'), key = host.getAttribute('data-live-key');
+      var W = Number(host.getAttribute('data-live-width')) || 390;
+      var box = document.createElement('div'), frame = null, visible = false;
+      var cam = host.closest('.cam'), cover = host.closest('.cover');
+      box.className = 'live-screen';
+      box.setAttribute('aria-hidden', 'true');
+      host.appendChild(box);
+      function fit() {
+        box.style.left = img.offsetLeft + 'px'; box.style.top = img.offsetTop + 'px';
+        box.style.width = img.offsetWidth + 'px'; box.style.height = img.offsetHeight + 'px';
+        box.style.borderRadius = getComputedStyle(img).borderRadius;
+        if (frame && img.offsetWidth) {
+          var k = img.offsetWidth / W;
+          frame.style.width = W + 'px';
+          frame.style.transform = 'scale(' + k + ')';
+          frame.style.height = (img.offsetHeight / k) + 'px';
+        }
+      }
+      function say(msg) { if (key && frame && frame.contentWindow) frame.contentWindow.postMessage(key + ':' + msg, '*'); }
+      // Camera: zoom so the area the demo is using fills most of the cover, centred; "wide" shows the whole phone.
+      // x, y, w, h arrive as fractions of the phone screen.
+      function wide() { if (cam) cam.style.transform = ''; }
+      function focus(f) {
+        if (!cam || !cover) return;
+        var cw = cover.clientWidth, ch = cover.clientHeight;
+        var sx = host.offsetLeft + box.offsetLeft, sy = host.offsetTop + box.offsetTop;   // screen's spot in the camera
+        var bw = box.offsetWidth, bh = box.offsetHeight;
+        var px = sx + f.x * bw, py = sy + f.y * bh;
+        var z = Math.min(2.6, (cw * 0.84) / Math.max(f.w * bw, 1), (ch * 0.8) / Math.max(f.h * bh, 1));
+        z = Math.max(1, z);
+        cam.style.transform = 'scale(' + z.toFixed(3) + ') translate(' + (cw / 2 - px).toFixed(1) + 'px, ' + (ch / 2 - py).toFixed(1) + 'px)';
+      }
+      new IntersectionObserver(function (entries) {
+        visible = entries[entries.length - 1].isIntersecting;
+        if (visible && !frame) {
+          frame = document.createElement('iframe');
+          frame.title = key ? 'Prototype demo' : 'Live site';
+          frame.tabIndex = -1;
+          frame.setAttribute('scrolling', 'no');
+          if (!key) {
+            // the live site: no popups or navigating this page; shown once it has had a moment to draw
+            frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+            frame.addEventListener('load', function () { setTimeout(function () { box.classList.add('is-on'); }, 1200); });
+          } else frame.addEventListener('load', function () { wide(); say(visible ? 'play' : 'pause'); });   // also after each loop
+          frame.src = url;
+          box.appendChild(frame);
+          fit();
+        } else say(visible ? 'play' : 'pause');
+      }, { rootMargin: '120px 0px' }).observe(host);
+      if (key) window.addEventListener('message', function (e) {
+        if (!frame || e.source !== frame.contentWindow) return;
+        var d = e.data, kind = d && (d.sleepmaxDemo || d.pmtDemo);
+        if (d === key + ':ready') { box.classList.add('is-on'); say(visible ? 'play' : 'pause'); }
+        else if (kind === 'focus') focus(d);
+        else if (kind === 'wide') wide();
+      });
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(img); else window.addEventListener('resize', fit);
+      if (img.complete) fit(); else img.addEventListener('load', fit);
+    });
+  })();
 
   // Phone-screen reels: the screen nearest the centre grows as you scroll sideways,
   // and the row loops for ever. It works by showing three copies of the screens in a row;
