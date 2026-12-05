@@ -671,6 +671,27 @@ textarea.ta:focus,.composer input:focus{border-color:var(--ink)}
 <radialGradient id="glare" cx="22%" cy="12%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <linearGradient id="foil" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#e9eef3"/><stop offset=".3" stop-color="#9aa4ad"/><stop offset=".5" stop-color="#f7f9fb"/><stop offset=".75" stop-color="#8d969f"/><stop offset="1" stop-color="#dfe5ea"/></linearGradient>
 </defs></svg>
+<!-- Demo mode (popmart_trade_hub.html?demo), used by the portfolio's Pop Mart Trade cover: the prototype taps
+     through its key features by itself. Without ?demo nothing here does anything. -->
+<style>
+html.demo body{background:var(--bg)}
+html.demo .phone{width:100%;height:100%;border-radius:0;box-shadow:none}
+html.demo .proto{display:none}
+.demo-tap{position:absolute;z-index:100;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(20,20,20,.22);box-shadow:0 0 0 2px rgba(255,255,255,.92),0 4px 12px rgba(0,0,0,.28);pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .18s ease,left .5s cubic-bezier(.3,.7,.2,1),top .5s cubic-bezier(.3,.7,.2,1)}
+.demo-tap.on{opacity:1;transform:scale(1)}
+.demo-tap.on.press{transform:scale(.75)}
+.demo-fade{position:absolute;inset:0;z-index:200;background:var(--bg);pointer-events:none;opacity:0;transition:opacity .5s ease}
+.demo-fade.on,html.demo-start .demo-fade{opacity:1}
+</style>
+<script>
+window.PMT_DEMO=/[?&]demo(=|&|$)/.test(location.search);
+if(window.PMT_DEMO){
+  document.documentElement.classList.add('demo','demo-start');
+  // Never pull keyboard focus or scrolling away from the page showing the demo
+  HTMLElement.prototype.focus=function(){};
+  Element.prototype.scrollIntoView=function(){};
+}
+</script>
 <div class="phone" id="phone">
   <div class="status" aria-hidden="true"><span class="sb-time" id="clock">9:41</span><div class="island"></div><span class="sb-icons"><svg class="sb-sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg class="sb-wifi" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.3-1.4C13.5 1.3 10.9.2 8 .2S2.5 1.3.4 3.3l1.3 1.4C3.4 3.1 5.6 2.2 8 2.2z"/><path d="M8 5.6c1.5 0 2.8.5 3.9 1.5l1.3-1.4C11.8 4.4 10 3.6 8 3.6s-3.8.8-5.2 2.1l1.3 1.4c1.1-1 2.4-1.5 3.9-1.5z"/><path d="M8 9c.6 0 1.1.2 1.5.6L8 11.8 6.5 9.6c.4-.4.9-.6 1.5-.6z"/><path d="M8 7.3c1 0 1.8.3 2.5 1L8 11 5.5 8.3c.7-.7 1.5-1 2.5-1z"/></svg><span class="sb-bat"><span class="sb-bat-body"><span class="sb-bat-fill"></span></span><span class="sb-bat-cap"></span></span></span></div>
   <div class="screen" id="screen"></div>
@@ -1519,6 +1540,104 @@ setTimeout(()=>{
 function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,'')}
 tick();setInterval(tick,30000);
 render();
+</script>
+<script>
+/* Demo mode: the scripted tour. Each step taps the real control, so the demo always matches the prototype. */
+if(window.PMT_DEMO)(function(){
+  var phone=document.getElementById('phone'),screenEl=document.getElementById('screen');
+  var dot=document.createElement('div');dot.className='demo-tap';phone.appendChild(dot);
+  var fade=document.createElement('div');fade.className='demo-fade';phone.appendChild(fade);
+  // Opened on its own the demo just plays; inside the portfolio the cover says when to play or pause
+  var playing=window.parent===window;
+  window.addEventListener('message',function(e){if(e.data==='pmt-demo:play')playing=true;else if(e.data==='pmt-demo:pause')playing=false});
+  function wait(ms){return new Promise(function(done){var left=ms,last=Date.now();(function tick(){var n=Date.now();if(playing&&!document.hidden)left-=n-last;last=n;if(left<=0)done();else setTimeout(tick,Math.min(Math.max(left,16),100))})()})}
+  var q=function(s){return document.querySelector(s)};
+  function el(t){return typeof t==='string'?q(t):t}
+  function centre(e){var a=e.getBoundingClientRect(),p=phone.getBoundingClientRect();return{x:a.left-p.left+a.width/2,y:a.top-p.top+a.height/2}}
+  // Scroll the screen itself (never the page around the demo) until the control is comfortably in view
+  async function reveal(e){
+    if(!screenEl.contains(e))return;
+    var a=e.getBoundingClientRect(),b=screenEl.getBoundingClientRect(),bottom=b.bottom-(phone.classList.contains('nobar')?24:100);
+    if(a.top>=b.top+24&&a.bottom<=bottom)return;
+    screenEl.scrollTo({top:screenEl.scrollTop+(a.top-b.top)-(bottom-b.top)/2+a.height/2,behavior:'smooth'});
+    await wait(750);
+  }
+  // Camera: tell the portfolio cover where to zoom (fractions of the phone screen), or to pull back out
+  function post(m){try{if(window.parent!==window)window.parent.postMessage(m,'*')}catch(e){}}
+  function focusOn(t){var e=el(t);if(!e)return;var a=e.getBoundingClientRect(),p=phone.getBoundingClientRect();
+    post({pmtDemo:'focus',x:(a.left-p.left+a.width/2)/p.width,y:(a.top-p.top+a.height/2)/p.height,w:a.width/p.width,h:a.height/p.height})}
+  function wide(){post({pmtDemo:'wide'})}
+  // tap(target, pause after, where the camera looks first: a selector, an element, 'wide', or nothing to stay put)
+  async function tap(t,after,view){
+    var e=el(t);if(!e)return;
+    await reveal(e);
+    if(view==='wide'){wide();await wait(750)}else if(view){focusOn(view);await wait(850)}
+    var p=centre(e);
+    if(!dot.classList.contains('on')){dot.style.transition='none';dot.style.left=p.x+'px';dot.style.top=p.y+'px';void dot.offsetWidth;dot.style.transition='';dot.classList.add('on');await wait(380)}
+    else{dot.style.left=p.x+'px';dot.style.top=p.y+'px';await wait(560)}
+    dot.classList.add('press');await wait(150);
+    e.click();dot.classList.remove('press');
+    await wait(after==null?900:after);
+  }
+  async function rest(ms){dot.classList.remove('on');await wait(ms)}
+  async function look(t,ms){dot.classList.remove('on');focusOn(t);await wait(ms)}
+
+  // The prototype's starting data, so each loop can start fresh in place. Reloading the page instead would
+  // re-read all its built-in photos (about 5 MB) and stall the restart.
+  var START=JSON.stringify(S);
+  function reset(){
+    var fresh=JSON.parse(START);
+    Object.keys(S).forEach(function(k){delete S[k]});
+    Object.assign(S,fresh);
+    q('#toast').className='toast';
+    q('#push').classList.remove('on','drag');
+    dot.classList.remove('on');
+    render();screenEl.scrollTop=0;
+  }
+
+  async function tour(){
+    wide();
+    setTimeout(function(){document.documentElement.classList.remove('demo-start');fade.classList.remove('on')},150);   // fade in
+    await wait(1500);
+    // 1. List a duplicate: verify it with the QR card from its box
+    await tap('.tabrow .pill',700,'.tabrow');
+    await tap('.field[onclick*="pickfig"]',700,'.field[onclick*="pickfig"]');
+    await tap('#sheet .row[onclick*="pickFig(\'c2\')"]',600,'#sheet .sheet');
+    await tap('.field[onclick*="go(\'scan\'"]',600,'.fsec');
+    await tap('button[onclick="doScan(true)"]',2300,'.vf');
+    await look('.vf',1500);
+    await tap('button[onclick^="S.form.verified=true"]',1000,'wide');
+    await tap('.topbar .x',500);
+    // 2. Browse verified listings and offer a figure from the same series
+    await tap('.card[onclick*="\'L6\'"]',900,'.card[onclick*="\'L6\'"]');
+    await look('.panel.row0',1500);
+    await tap('.actionbar .btn.primary',700,'wide');
+    await tap('.row[onclick="pickOffer(\'L1\')"]',700,'.list');
+    await tap('button[onclick="sendOffer()"]',2600,'wide');
+    // 3. The collector accepts; pay for the prepaid USPS label
+    var t=S.trades[0];
+    acceptTrade(t.id,true);
+    await rest(1800);
+    await tap('button[onclick^="openSheet(\'pay\'"]',900,'.panel');
+    await tap('button[onclick^="payNow"]',2100,'#sheet .sheet');
+    // 4. Both packages ship and arrive; confirming receipt completes the trade (+50 Lucky Points)
+    partnerPays(t.id);
+    for(var k=0;k<8&&!(t.ship.out.stage===4&&t.ship.in.stage===4);k++){advanceShip(t.id);await wait(450)}
+    await look('.stepper',1300);
+    await tap('button[onclick="confirmReceipt(\''+t.id+'\')"]',600,'wide');
+    confirmReceipt(t.id,true);
+    await rest(1200);
+    await look('#sheet .sheet',2600);
+    await rest(0);wide();await wait(700);
+    // Loop: fade out, reset to the starting data behind the fade, and go again
+    fade.classList.add('on');
+    await wait(550);
+    reset();
+    tour();
+  }
+  post('pmt-demo:ready');
+  tour();
+})();
 </script>
 </body>
 </html>

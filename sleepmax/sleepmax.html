@@ -417,6 +417,51 @@ input[type="range"] { width: 100%; accent-color: var(--lavender); }
 }
 </style>
 
+<!-- Demo mode (sleepmax.html?demo), used by the portfolio's Sleepmax cover: the prototype taps through its
+     key features by itself, silently, with an in-memory save so it never changes a visitor's own progress.
+     Without ?demo nothing here does anything. -->
+<style>
+html.demo body { padding: 0; background: var(--app-bg); background-image: none; }
+html.demo .phone { max-width: none; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+html.demo .screen { scrollbar-width: none; }
+html.demo .screen::-webkit-scrollbar { display: none; }
+.demo-tap {
+  position: absolute; z-index: 100; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px;
+  border-radius: 50%; background: rgba(250, 250, 248, .28); box-shadow: 0 0 0 2px rgba(250, 250, 248, .8), 0 4px 14px rgba(0, 0, 0, .35);
+  pointer-events: none; opacity: 0; transform: scale(.6);
+  transition: opacity .25s ease, transform .18s ease, left .5s cubic-bezier(.3, .7, .2, 1), top .5s cubic-bezier(.3, .7, .2, 1);
+}
+.demo-tap.on { opacity: 1; transform: scale(1); }
+.demo-tap.on.press { transform: scale(.75); }
+.demo-ghost { position: absolute; z-index: 99; width: 50px; height: 50px; margin: -25px 0 0 -25px; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); transform: scale(1.15); }
+.demo-ghost svg { width: 100%; height: 100%; }
+.demo-fade { position: absolute; inset: 0; z-index: 200; background: var(--app-bg); pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.demo-fade.on, html.demo-start .demo-fade { opacity: 1; }
+</style>
+<script>
+window.SLEEPMAX_DEMO = /[?&]demo(=|&|$)/.test(location.search);
+if (window.SLEEPMAX_DEMO) (function () {
+  document.documentElement.classList.add('demo', 'demo-start');
+  // A separate save that lives only as long as the page. It starts like a new user's sample room, plus two
+  // pieces waiting in storage (Fern, Night print) for the tour to drag in.
+  var mem = { 'sleepify-proto-3': JSON.stringify({
+    earned: ['bed', 'rug', 'lamp', 'plant', 'poster'], newItems: ['plant', 'poster'], points: 2,
+    placed: { bed: { u: 0, v: 1.5 }, rug: { u: 2, v: 2 }, lamp: { u: 0, v: 3.5 } } }) };
+  try { Object.defineProperty(window, 'localStorage', { configurable: true, value: {
+    getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+    setItem: function (k, v) { mem[k] = String(v); }, removeItem: function (k) { delete mem[k]; } } }); } catch (e) {}
+  // Silent: sounds play into a muted output, and the voice guide says nothing
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (AC) window.AudioContext = window.webkitAudioContext = function () {
+    var c = new AC(), mute = c.createGain(); mute.gain.value = 0; mute.connect(c.destination);
+    Object.defineProperty(c, 'destination', { value: mute }); return c;
+  };
+  try { Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: function () {}, cancel: function () {}, pause: function () {}, resume: function () {}, getVoices: function () { return []; }, onvoiceschanged: null } }); } catch (e) {}
+  // Never pull keyboard focus or scrolling away from the page showing the demo
+  HTMLElement.prototype.focus = function () {};
+  Element.prototype.scrollIntoView = function () {};
+})();
+</script>
 <div class="phone" id="phone">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="statusbar"><span id="sb-time">9:41</span><span class="island" aria-hidden="true"></span><span class="sb-icons" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.4c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.7 10.7 0 0 0 8 .6 10.7 10.7 0 0 0 .5 3.6l1.2 1.3A9 9 0 0 1 8 2.4Z"/><path d="M8 5.9c1.5 0 2.9.6 3.9 1.5l1.2-1.3A7.3 7.3 0 0 0 8 4.1c-1.9 0-3.7.7-5.1 2l1.2 1.3c1-.9 2.4-1.5 3.9-1.5Z"/><path d="M8 9.3c.6 0 1.2.2 1.6.6L8 11.6 6.4 9.9c.4-.4 1-.6 1.6-.6Z"/></svg><svg width="27" height="12" viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="23" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" fill="currentColor" opacity=".4"/></svg></span></div>
@@ -1725,4 +1770,167 @@ input[type="range"] { width: 100%; accent-color: var(--lavender); }
 })();
 </script>
 
+
+<script>
+/* Demo mode: the scripted tour. Each step taps the real control, so the demo always matches the prototype. */
+if (window.SLEEPMAX_DEMO) (function () {
+  var phone = document.getElementById('phone');
+  var dot = document.createElement('div'); dot.className = 'demo-tap'; phone.appendChild(dot);
+  var fade = document.createElement('div'); fade.className = 'demo-fade'; phone.appendChild(fade);
+  // Opened on its own the demo just plays; inside the portfolio the cover says when to play or pause
+  var playing = window.parent === window;
+  window.addEventListener('message', function (e) {
+    if (e.data === 'sleepmax-demo:play') playing = true;
+    else if (e.data === 'sleepmax-demo:pause') playing = false;
+  });
+  // A wait that stands still while paused or while the tab is hidden
+  function wait(ms) {
+    return new Promise(function (done) {
+      var left = ms, last = Date.now();
+      (function tick() {
+        var now = Date.now();
+        if (playing && !document.hidden) left -= now - last;
+        last = now;
+        if (left <= 0) done(); else setTimeout(tick, Math.min(Math.max(left, 16), 100));
+      })();
+    });
+  }
+  var $ = function (s) { return document.querySelector(s); };
+  function centre(el) {
+    var a = el.getBoundingClientRect(), p = phone.getBoundingClientRect();
+    return { x: a.left - p.left + a.width / 2, y: a.top - p.top + a.height / 2 };
+  }
+  // Scroll the screen itself (never the page around the demo) until el is comfortably in view
+  async function reveal(el) {
+    var box = el.closest('.screen'); if (!box) return;
+    var a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.top >= b.top + 24 && a.bottom <= b.bottom - 24) return;
+    box.scrollTo({ top: box.scrollTop + (a.top - b.top) - b.height / 2 + a.height / 2, behavior: 'smooth' });
+    await wait(750);
+  }
+  // Camera: tell the portfolio cover where to zoom (fractions of the phone screen), or to pull back out
+  function post(m) { try { if (window.parent !== window) window.parent.postMessage(m, '*'); } catch (e) {} }
+  function focusOn(target) {
+    var el = typeof target === 'string' ? $(target) : target;
+    if (!el) return;
+    var a = el.getBoundingClientRect(), p = phone.getBoundingClientRect();
+    post({ sleepmaxDemo: 'focus', x: (a.left - p.left + a.width / 2) / p.width, y: (a.top - p.top + a.height / 2) / p.height, w: a.width / p.width, h: a.height / p.height });
+  }
+  function wide() { post({ sleepmaxDemo: 'wide' }); }
+  // tap(target, pause after, where the camera looks first: a selector, an element, 'wide', or nothing to stay put)
+  async function tap(target, after, view) {
+    var el = typeof target === 'string' ? $(target) : target;
+    if (!el) return;
+    await reveal(el);
+    if (view === 'wide') { wide(); await wait(750); }
+    else if (view) { focusOn(view); await wait(850); }
+    var p = centre(el);
+    if (!dot.classList.contains('on')) {
+      dot.style.transition = 'none'; dot.style.left = p.x + 'px'; dot.style.top = p.y + 'px';
+      void dot.offsetWidth; dot.style.transition = '';
+      dot.classList.add('on'); await wait(380);
+    } else { dot.style.left = p.x + 'px'; dot.style.top = p.y + 'px'; await wait(560); }
+    dot.classList.add('press'); await wait(150);
+    el.click(); dot.classList.remove('press');
+    await wait(after == null ? 900 : after);
+  }
+  async function rest(ms) { dot.classList.remove('on'); await wait(ms); }
+  async function look(target, ms) { dot.classList.remove('on'); focusOn(target); await wait(ms); }
+  // Look at several elements at once (the camera frames the box around all of them)
+  function focusAll(sels) {
+    var p = phone.getBoundingClientRect(), L = 1e9, T = 1e9, R = -1e9, B = -1e9;
+    sels.forEach(function (s) { var el = $(s); if (!el) return; var a = el.getBoundingClientRect(); L = Math.min(L, a.left); T = Math.min(T, a.top); R = Math.max(R, a.right); B = Math.max(B, a.bottom); });
+    if (R < L) return;
+    post({ sleepmaxDemo: 'focus', x: ((L + R) / 2 - p.left) / p.width, y: ((T + B) / 2 - p.top) / p.height, w: (R - L) / p.width, h: (B - T) / p.height });
+  }
+  // Drag a piece from storage to a spot in the room (fx, fy: fractions of the room picture; ex, ey: where the
+  // real drag starts, a nearby spot on the same floor or wall, so the piece never gets pinned to the room's edge).
+  // Over storage the finger carries a copy of the piece's icon; once inside the room the real drag takes
+  // over (real pointer events), so the piece always sits under the finger instead of waiting at the room's edge.
+  async function dragIn(id, fx, fy, ex, ey) {
+    var from = $('#inventory [data-inv="' + id + '"]'), room = $('#room');
+    if (!from || !room) return;
+    var a = from.getBoundingClientRect(), r = room.getBoundingClientRect(), ph = phone.getBoundingClientRect();
+    var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = r.left + fx * r.width, y1 = r.top + fy * r.height;
+    var xe = r.left + ex * r.width, ye = r.top + ey * r.height;
+    function fire(type, target, x, y) {
+      target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1 }));
+    }
+    var ghost = document.createElement('div'), icon = from.querySelector('.bubble svg');
+    ghost.className = 'demo-ghost';
+    if (icon) ghost.appendChild(icon.cloneNode(true));
+    function put(x, y) {
+      dot.style.left = ghost.style.left = (x - ph.left) + 'px';
+      dot.style.top = ghost.style.top = (y - ph.top) + 'px';
+    }
+    var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+    // 1. move to the piece in storage and press
+    if (!dot.classList.contains('on')) { dot.style.transition = 'none'; put(x0, y0); void dot.offsetWidth; dot.style.transition = ''; dot.classList.add('on'); await wait(380); }
+    else { put(x0, y0); await wait(560); }
+    dot.classList.add('press'); await wait(200);
+    // 2. lift a copy of the icon and carry it up into the room
+    dot.style.transition = 'opacity .25s ease, transform .18s ease';   // the dot follows the finger exactly while dragging
+    put(x0, y0); phone.appendChild(ghost);
+    var steps = 26, i, t, x, y;
+    for (i = 1; i <= steps; i++) {
+      t = ease(i / steps);
+      x = x0 + (xe - x0) * t; y = y0 + (ye - y0) * t - Math.sin(Math.PI * i / steps) * 20;
+      put(x, y); await wait(26);
+    }
+    // 3. hand over to the real drag inside the room: the piece appears under the finger and the copy goes
+    fire('pointerdown', from, xe, ye);
+    steps = 12;
+    for (i = 1; i <= steps; i++) {
+      t = ease(i / steps);
+      x = xe + (x1 - xe) * t; y = ye + (y1 - ye) * t;
+      put(x, y); fire('pointermove', document, x, y);
+      if (ghost.parentNode && $('#room-svg .item[data-item="' + id + '"]')) ghost.remove();
+      await wait(30);
+    }
+    if (ghost.parentNode) ghost.remove();
+    await wait(180);
+    fire('pointerup', document, x1, y1); dot.classList.remove('press');
+    dot.style.transition = '';
+    await wait(700);
+  }
+
+  async function tour() {
+    wide();
+    // fade in from the last loop straight away, even before the cover says play
+    setTimeout(function () { document.documentElement.classList.remove('demo-start'); }, 150);
+    await wait(250);
+    await wait(1300);
+    // 1. Tonight: choose a wake-up time, get bedtimes that land between sleep cycles
+    await tap('#dd-wake .dd-btn', 500, '#plan-ask .q');
+    await tap('#dd-wake [data-col="h"] li[data-v="8"]', 600, '#dd-wake');
+    await tap('#dd-wake .dd-done', 400);
+    await tap('#plan-next', 700, 'wide');
+    await tap(document.querySelectorAll('#wake-list .opt')[1], 1100, '#wake-list');
+    await tap('#plan-results [data-go="alarm"]', 300, 'wide');
+    // 2. Smart alarm: a wake window that rings in light sleep
+    await rest(700);
+    await tap('#window-seg [data-win="10"]', 700, '#window-seg');
+    await look('#s-alarm .card.hypno', 2000);
+    await tap('#s-alarm [data-go="relax"]', 300, 'wide');
+    // 3. Relax: pick a sound to fall asleep to
+    await rest(600);
+    var rain = $('#s-relax [data-sound="rain"]');
+    await tap(rain, 1100, rain.closest('.card'));
+    // 4. Room: habits unlock furniture; drag it from storage to decorate
+    await tap('.tabbar [data-tab="room"]', 700, 'wide');
+    focusAll(['#room', '#storage']);
+    await wait(1000);
+    await dragIn('plant', .70, .66, .60, .64);      // floor, to the right of the rug
+    await dragIn('poster', .70, .30, .60, .34);     // right-hand wall
+    await look('#room', 1800);
+    await rest(0); wide(); await wait(1300);
+    // Loop: fade out and start again from a fresh page
+    fade.classList.add('on');
+    await wait(650);
+    location.reload();
+  }
+  try { if (window.parent !== window) window.parent.postMessage('sleepmax-demo:ready', '*'); } catch (e) {}
+  tour();
+})();
+</script>
 </body></html>
