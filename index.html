@@ -1141,6 +1141,60 @@
   .case-rounds .entry:first-child { border-top: 1px solid var(--line); }
   .case-action { margin-top: 24px; }
 
+  /* Side Dish case study: a Reddit reply box with the Side Dish panel beside it, drawn in HTML
+     (used on the Work tile and the case study's Overview). Accent: a warm "diner" tomato. */
+  .fill-dish { background: #F8E4D6; }
+  .cover-dish { position: relative; display: block; }
+  .cover-dish .sd-cover-reply { position: absolute; left: 5%; top: 56%; width: 68%; height: auto; transform: translateY(-50%); border-radius: 12px; box-shadow: 0 10px 28px rgba(80,40,10,.14); }
+  .cover-dish .sd-cover-panel { position: absolute; right: 6%; top: 50%; height: 88%; width: auto; transform: translateY(-50%); filter: drop-shadow(0 14px 28px rgba(80,40,10,.22)); }
+  [data-view="side-dish"] { --sd: #C24E26; }
+  [data-view="side-dish"] .insight-tag,
+  [data-view="side-dish"] .stats strong,
+  [data-view="side-dish"] .result-text .insight-tag { color: var(--sd); }
+  [data-view="side-dish"] .insights blockquote { border-left-color: #F1CDB6; }
+  [data-view="side-dish"] :is(p, li) { text-wrap: pretty; }
+  .sd-hero { margin-top: clamp(28px, 4vw, 44px); padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px); border-radius: 6px; background: #F8E4D6; }
+  .sd-mock { --sd: #C24E26; width: 100%; max-width: 540px; margin: 0 auto; font-family: var(--sans); color: #1A1A1B; font-size: 13px; line-height: 1.4; text-align: left; }
+  .sd-thread { padding: 16px 18px 18px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px rgba(80,40,10,.08); }
+  .sd-sub { font-size: 11px; font-weight: 600; color: #576F76; }
+  .sd-title { margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .sd-box { margin-top: 14px; padding: 10px 12px 8px; border: 1px solid #C9D0D3; border-radius: 14px; }
+  .sd-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .sd-add { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border-radius: 999px; background: var(--sd); color: #fff; font-size: 11.5px; font-weight: 600; }
+  .sd-add i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #FFE3A3; font-style: normal; font-size: 11px; }
+  .sd-post { padding: 4px 12px; border-radius: 999px; background: #0A449B; color: #fff; font-size: 11.5px; font-weight: 600; }
+  .sd-panel { position: relative; width: 66%; margin: -22px -4% 0 auto; padding: 12px 14px 14px; border-radius: 12px; background: #FFFDF9; box-shadow: 0 14px 34px rgba(80,40,10,.18), 0 0 0 1px rgba(0,0,0,.06); }
+  .sd-panel-h { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sd); }
+  .sd-flavors { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .sd-flavors li { padding: 3px 10px; border: 1px solid #E5D7CC; border-radius: 999px; font-size: 11.5px; font-weight: 500; }
+  .sd-flavors li.is-on { background: #1A1A1B; border-color: #1A1A1B; color: #fff; }
+  .sd-preview { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #F6EEE6; font-size: 12px; }
+  .sd-preview b { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8A6F5E; }
+  .sd-use { display: flex; justify-content: flex-end; gap: 10px; align-items: center; margin-top: 10px; font-size: 11.5px; }
+  .sd-use span:first-child { color: #6F7A82; }
+  .sd-use span:last-child { padding: 4px 12px; border-radius: 999px; background: #1A1A1B; color: #fff; font-weight: 600; }
+  .cover .sd-mock { width: 82%; font-size: 11px; }
+  .cover .sd-title { font-size: 13px; }
+  .cover .sd-flavors li, .cover .sd-add, .cover .sd-post, .cover .sd-use { font-size: 10px; }
+  @media (max-width: 640px) { .sd-panel { width: 86%; margin-right: 0; } }
+
+  /* Side Dish: research numbers, then the before/after cards for each recommendation */
+  .insights.sd-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .insights.sd-2col { grid-template-columns: 1fr; } }
+  .stats.stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .stats.stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sd-ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: stretch; margin-top: 20px; }
+  .sd-ba > div { padding: 18px 20px; border-radius: 6px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line); }
+  .sd-ba > div:last-child { background: #FBEFE7; box-shadow: inset 0 0 0 1px #F1CDB6; }
+  .sd-ba b { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet); }
+  .sd-ba > div:last-child b { color: var(--sd); }
+  .sd-ba p { margin-top: 8px; font-size: 15px; color: #46525B; }
+  .sd-ba > span { align-self: center; color: var(--quiet); font-size: 1.25rem; }
+  @media (max-width: 640px) { .sd-ba { grid-template-columns: 1fr; } .sd-ba > span { transform: rotate(90deg); justify-self: center; } }
+  .sd-recs .decision h3 { font-size: clamp(1.08rem, 1.76vw, 1.4rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
+  .sd-recs .decision > p { margin-top: 12px; color: #46525B; }
+  .sd-recs .decision .points { margin-top: 14px; color: #46525B; }
+
   /* Sections of a case study follow one another on a single page */
   .study > .step + .step { margin-top: clamp(72px, 11vw, 136px); padding-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--line); }
   .step { scroll-margin-top: 0; }
@@ -1554,6 +1608,22 @@
           </a>
         </li>
 
+        <li class="case">
+          <a href="#side-dish">
+            <!-- Cover: two prototype screenshots: the Reddit reply box (left) and the Side Dish panel over it (right).
+                 side-dish-panel.png is cut out on a transparent background, with its pointer kept on the left. -->
+            <div class="cover fill-dish cover-dish">
+              <img class="sd-cover-reply" src="images/side-dish-reply.png" width="745" height="192" alt="">
+              <img class="sd-cover-panel" src="images/side-dish-panel.png" width="445" height="715" alt="Side Dish panel with flavors Casual, Warm, Energetic and Playful and an English preview of a reply">
+            </div>
+            <h3>Side Dish</h3>
+            <p>Fostering engagement within international students on Reddit.</p>
+            <ul class="tags">
+              <li>2026</li><li>UX Research</li><li>Human-AI Interaction</li><li>Usability Testing</li><li>Browser Extension</li>
+            </ul>
+          </a>
+        </li>
+
       </ul>
     </section>
 
@@ -1841,6 +1911,193 @@
               <li>Continue testing the interactive prototype with 10-15 students.</li>
               <li>Run a 1–2 week diary study to see whether sleep quality improves and whether the habits stick.</li>
               <li>Research how feasible smart alarms are with phones and wearables.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="More work">
+        <a href="#work"><span>Back to</span>All work</a>
+        <a class="pager-next" href="#side-dish"><span>Next case study</span>Side Dish</a>
+      </nav>
+    </div>
+
+    <!-- ============ Case study: Side Dish ============
+         One scrolling page; the left navigation lists whatever <section class="step"> blocks are here. -->
+    <div class="view study" data-view="side-dish" data-title="Side Dish">
+      <section class="block step" data-step="overview" data-label="Overview">
+        <h2 class="case-title">Side Dish</h2>
+        <p class="case-sub">Fostering engagement within international students on Reddit.</p>
+        <dl class="facts case-facts">
+          <dt>Role</dt>         <dd>UX Researcher, UX Designer</dd>
+          <dt>Team</dt>         <dd>4 UX Researchers/Designers (Christine Lo, Michelle Ho, Tianyi Xu, Ziyi Fu)</dd>
+          <dt>Timeline</dt>     <dd>Autumn 2026 (10 weeks), HCDE 518, University of Washington</dd>
+          <dt>Skills/Tools</dt> <dd>Surveys, Content Analysis, Semi-structured Interviews, Scenarios &amp; Storyboards, Usability Testing, Figma, FigJam</dd>
+        </dl>
+        <!-- Hero: the Side Dish panel opened beside a Reddit reply box (same drawing as the Work tile, larger). -->
+        <div class="sd-hero">
+          <div class="sd-mock" role="img" aria-label="A Reddit thread with a reply drafted in Chinese. An Add flavor button sits under the reply box, and the Side Dish panel offers four flavors: Casual, Warm, Energetic and Playful, with a preview of the English reply.">
+            <div class="sd-thread" aria-hidden="true">
+              <p class="sd-sub">r/Btechtards</p>
+              <p class="sd-title">From 0 to 6 international research internship offers in 10 days</p>
+              <div class="sd-box">
+                <p>太强了！我也在找研究实习，但没有什么研究经验，一直不太敢联系教授。你第一封邮件是怎么写的呀？</p>
+                <div class="sd-bar"><span class="sd-add"><i>🍟</i>Add flavor</span><span class="sd-post">Comment</span></div>
+              </div>
+            </div>
+            <div class="sd-panel" aria-hidden="true">
+              <p class="sd-panel-h">Side Dish</p>
+              <ul class="sd-flavors"><li>Casual</li><li class="is-on">Warm</li><li>Energetic</li><li>Playful</li></ul>
+              <p class="sd-preview"><b>English reply</b>That’s impressive! I’m looking for a research internship too, but I have little experience and I’m nervous about emailing professors. How did you write your first email?</p>
+              <p class="sd-use"><span>Restore original</span><span>Add to reply</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="brief">
+          <div class="brief-text">
+            <h3>Overview</h3>
+            <p>International students turn to Reddit for firsthand advice about studying in the U.S. As international students ourselves, we noticed that we mostly read and rarely reply. They have experience other students are looking for, such as applications, internships, and first semesters, but hesitate at the moment of writing a reply.</p>
+            <p class="brief-point">Side Dish is a browser extension that sits beside the Reddit reply box. Students draft a reply in their own words, pick a “flavor” for how it should sound, and stay in control of what they post. Add a flavor, keep your wording.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block step" data-step="research" data-label="Research">
+        <h2 class="block-title">Research</h2>
+        <p class="case-lede">Our first question was about collective knowledge across all platforms. After feedback, we scoped it to international students on Reddit, then combined three methods and gave the most weight to findings that more than one method agreed on.</p>
+        <dl class="facts case-facts">
+          <dt>Methods</dt>      <dd>Survey, Reddit post coding, semi-structured interviews, secondary research</dd>
+          <dt>Participants</dt> <dd>25 survey respondents, 38 coded posts, 5 international graduate students</dd>
+        </dl>
+        <ul class="stats stats-4">
+          <li><strong>19/25</strong><span>had never posted or replied on Reddit</span></li>
+          <li><strong>12/19</strong><span>of those had considered replying: “willing but silent”</span></li>
+          <li><strong>1 in 5</strong><span>questions in r/f1visa get no reply (Youm et al., 2026)</span></li>
+          <li><strong>31/38</strong><span>coded posts had conflicting peer advice</span></li>
+        </ul>
+        <p class="case-lede">So the question isn’t whether they care. It’s what stops them.</p>
+        <ul class="insights findings-list sd-2col">
+          <li><span class="insight-tag">Key Finding 1</span><strong>Students trust peers, but feel like outsiders on Reddit.</strong><p>Students rely on peers over official sources (Bahl et al., 2025), yet feel unwelcome in an unfamiliar community.</p><blockquote>“I always feel like I’m observing a forum from the outside.” <cite>Interviewee</cite></blockquote></li>
+          <li><span class="insight-tag">Key Finding 2</span><strong>Replying is socially risky.</strong><p>In the 38 posts we coded, someone was criticized in 26, and askers were treated as unqualified in 20.</p><blockquote>“I worry about saying something that sounds ridiculous.” <cite>Interviewee</cite></blockquote></li>
+          <li><span class="insight-tag">Key Finding 3</span><strong>Students doubt their experience is worth sharing.</strong><p>They fear sounding like an authority when their experience is limited, and are unsure how much personal background to reveal.</p><blockquote>“I didn’t feel my comments would contribute much.” <cite>Interviewee</cite></blockquote></li>
+          <li><span class="insight-tag">Key Finding 4</span><strong>Wording and tone add effort.</strong><p>Students worry their English sounds too formal or doesn’t fit the thread’s laid-back tone, and the extra effort puts them off replying at all.</p><blockquote>“The extra effort puts me off.” <cite>Interviewee</cite></blockquote></li>
+        </ul>
+      </section>
+
+      <section class="block step" data-step="ideation" data-label="Ideation">
+        <h2 class="block-title">Ideation</h2>
+        <h3 class="case-h3">Design question</h3>
+        <p class="case-question">How might we lower the barriers for international students to share their perspectives on Reddit about studying in the U.S.?</p>
+        <p class="case-lede">The strongest barriers appeared at one moment: when a student decides whether and how to write a reply. We focused on that moment, and on international graduate students.</p>
+
+        <h3 class="case-h3">Scenarios</h3>
+        <p>Each of us wrote and sketched a scenario around a barrier from our research.</p>
+        <div class="hmws">
+          <div class="hmw">
+            <div class="hmw-ask"><h3>Yu-Han, 2nd-year master’s student</h3><p class="hmw-q">“Does my experience even apply, and how much should I reveal?”</p></div>
+            <div class="hmw-answer"><p>She went through CPT last year, but sharing it means details that could identify her, and she doesn’t want to sound like an authority on immigration rules. She closes the tab.</p></div>
+          </div>
+          <div class="hmw">
+            <div class="hmw-ask"><h3>Min-ji, 1st-year master’s student</h3><p class="hmw-q">“Does ‘it depends’ count as a helpful answer?”</p></div>
+            <div class="hmw-answer"><p>She rewrites her opening four times, worried it sounds too official next to the thread’s slang. In the end she discards the draft and upvotes someone else’s reply.</p></div>
+          </div>
+          <div class="hmw">
+            <div class="hmw-ask"><h3>Janice, 1st-year MS HCDE student (my scenario)</h3><p class="hmw-q">“Is anyone even going to see my response?”</p></div>
+            <div class="hmw-answer"><p>She has a firsthand answer to an eight-month-old question, but the asker has gone quiet. Unsure if a late reply would look strange or sink unread, she closes the tab.</p></div>
+          </div>
+        </div>
+
+        <h3 class="case-h3">Brainstorming</h3>
+        <div class="pair pair-tight">
+          <div><h3>Silent ideation first, then sticker voting.</h3><p>We started with 10 minutes of silent ideation on a shared FigJam board, so no single voice shaped the early ideas. Since our project is about people who hesitate to speak up, we wanted our own process to give everyone room first. Each sticky note paired a barrier from our research with a possible solution.</p></div>
+          <div><h3>A tone &amp; clarity check was the unanimous pick.</h3><p>The language and tone cluster received the most votes. We merged the tone and clarity check with an AI tone assistant: students draft in their own language and choose how the English reply should sound, and can always edit the final wording.</p></div>
+        </div>
+      </section>
+
+      <section class="block step" data-step="prototype" data-label="Prototype">
+        <h2 class="block-title">Prototype</h2>
+        <p class="case-lede">We built a clickable Figma prototype of Side Dish inside a Reddit thread, in four languages (English, Korean, Simplified and Traditional Chinese), and focused on the core reply flow first.</p>
+        <ol class="phases">
+          <li>Draft</li><li>Open Side Dish</li><li>Pick a flavor</li><li>Preview</li><li>Post</li>
+        </ol>
+        <div class="pair">
+          <div><h3>Flavors, not corrections.</h3><p>The panel uses a playful retro diner theme and presents tones as “flavors” of expression: Casual, Warm, Energetic and Playful. Users can compare them, keep the original draft visible, and restore it at any time.</p></div>
+          <div><h3>Why high fidelity?</h3><p>Side Dish lives inside Reddit’s existing reply flow, so we built a prototype that closely resembled a real thread. Because it couldn’t translate in real time, drafts and outputs were pre-written. This turned out to shape what we could learn (see Reflection).</p></div>
+        </div>
+      </section>
+
+      <section class="block step" data-step="testing" data-label="Usability Testing">
+        <h2 class="block-title">Usability Testing</h2>
+        <h3 class="case-h3 stages-title">Methods</h3>
+        <ol class="stages">
+          <li><strong>5 participants</strong><p>4 native English speakers and 1 non-native speaker, the closest to our target users.</p></li>
+          <li><strong>3 tasks, think-aloud</strong><p>Turn a draft into an English reply, pick the flavor that fits the community, and decide when it’s ready to post.</p></li>
+          <li><strong>7-item questionnaire</strong><p>Ease of finding Side Dish, tone fit, ownership, trust, telling flavors apart, comfort posting, willingness to reply.</p></li>
+          <li><strong>Severity × scope</strong><p>We grouped observations into 7 findings and ranked them by severity, scope, and how close they were to our core goal.</p></li>
+        </ol>
+        <p class="case-lede">Once they found Side Dish, every participant completed the core flow, and our non-native tester finished every task without help. Three findings rose to the top:</p>
+        <ul class="insights findings-list">
+          <li><span class="insight-tag">Finding 1 · High · 2/5</span><strong>The entry point was hard to spot.</strong><p>One participant searched for 5+ minutes, thinking the fries icon was a decorative emoji. Another read it as food rather than a writing tool.</p></li>
+          <li><span class="insight-tag">Finding 2 · High · 2/5</span><strong>Flavors felt too similar and stiff.</strong><p>Outputs still sounded machine-translated: long clauses and formal commas made replies feel distant.</p><blockquote>“I knew they were different, but I wasn’t sure what parts of them were different.” <cite>P4</cite></blockquote></li>
+          <li><span class="insight-tag">Finding 3 · Medium · 3/5 (widest)</span><strong>Users wanted support for their writing, not a replacement.</strong><p>Three participants wanted to keep their own phrasing instead of a full rewrite.</p><blockquote>“I wouldn’t say ‘that’s so cool,’ I would just say ‘that’s cool,’ because that’s how I talk.” <cite>P2</cite></blockquote></li>
+        </ul>
+      </section>
+
+      <section class="block step sd-recs" data-step="decisions" data-label="Design Decisions">
+        <h2 class="block-title">Design Decisions</h2>
+        <div class="decision">
+          <h3>Rec 01: Make the entry point easy to spot</h3>
+          <div class="sd-ba">
+            <div><b>Before</b><p>A small icon that blended in as decoration.</p></div>
+            <span aria-hidden="true">→</span>
+            <div><b>After</b><p>A clear “Add flavor” label, with more contrast against the reply box.</p></div>
+          </div>
+          <ul class="points">
+            <li>A one-time guided tip the first time a user starts a draft.</li>
+          </ul>
+        </div>
+        <div class="decision">
+          <h3>Rec 02: Make each flavor distinct, in the user’s own voice</h3>
+          <div class="sd-ba">
+            <div><b>Before · Energetic</b><p>Long clauses and formal commas that felt machine-translated.</p></div>
+            <span aria-hidden="true">→</span>
+            <div><b>After · Energetic</b><p>Short lines and exclamations, closer to how people actually write on Reddit.</p></div>
+          </div>
+          <ul class="points">
+            <li>Change rhythm and punctuation, not just word choice, so each flavor has its own tone.</li>
+            <li>Highlight what changed against the draft so differences are clear at a glance.</li>
+          </ul>
+        </div>
+        <div class="decision">
+          <h3>Rec 03: Support users’ writing, not replace it</h3>
+          <div class="sd-ba">
+            <div><b>Before</b><p>One full rewrite per flavor that users couldn’t edit.</p></div>
+            <span aria-hidden="true">→</span>
+            <div><b>After</b><p>A Phrase Suggestions mode: accept or keep edits one by one, so a casual voice (“sooo good!!”, “lol”) stays intact.</p></div>
+          </div>
+          <ul class="points">
+            <li>2–3 rewrite options for when users do want a full rewrite.</li>
+            <li>Saved for later: a “Check meaning” back-translation, an emoji toggle, extra tones, and renaming “Add to reply” to “Use this reply”.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block step" data-step="reflection" data-label="Reflection">
+        <div class="reflect">
+          <div>
+            <h2 class="block-title">Reflection</h2>
+            <ul class="points">
+              <li><strong>Check assumptions with data.</strong> All four of us are international students, so we assumed language was the main barrier. Our survey, post coding and interviews showed many more: self-doubt, privacy, fear of criticism, and feeling like an outsider. Being close to your users doesn’t replace testing your assumptions.</li>
+              <li><strong>Match fidelity to what you test.</strong> Our prototype was polished visually but limited in interaction: the icon read as decoration, and pre-written drafts meant participants couldn’t use their own words, the very thing they cared about most. Next time, I’d keep visuals simple and make the interaction real, for example with a Wizard-of-Oz setup.</li>
+              <li><strong>AI suggests, the user decides.</strong> We had treated a “polished reply” as a black box that just works, and our storyboards showed the output but not the steps to it. A public Reddit reply carries social stakes, so users need meaningful moments to check, adjust or reject what the AI produces. Autonomy is key to calibrating trust in human-AI interaction (Wang et al., 2026).</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="block-title">Next Steps</h2>
+            <ul class="points">
+              <li>Test the revised design with international graduate students who are non-native English speakers.</li>
+              <li>Run Wizard-of-Oz sessions so participants can write their own drafts and react to rewrites of their actual words.</li>
+              <li>Explore a wider audience: a native-speaker participant also wanted help reading a community’s tone. Beyond helping users adapt, we want to ask how a community can make room for different voices.</li>
             </ul>
           </div>
         </div>
