@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* demo mode (?demo), used by the portfolio's Side Dish cover: start hidden behind a white fade so each loop (a reload) never flashes */if(/[?&]demo(=|&|$)/.test(location.search)){document.documentElement.classList.add("demo","demo-start");if("scrollRestoration"in history)history.scrollRestoration="manual"}</script>
+<style>html.demo-start body{visibility:hidden}</style>
+<title>Side Dish — Small edits. Still you.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Shrikhand&display=swap');
+:root{--ink:#34271f;--paper:#f5e8d0;--cream:#fffaed;--red:#bd432a;--gold:#e7b443;--green:#365b45;--peach:#f3ddbb;--muted:#775e47;--line:#c8ad7e;--sans:Arial,"Microsoft YaHei",sans-serif;--display:Shrikhand,Georgia,serif;--body:"Bree Serif",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;color:#26332c;background:#fff;font:14px/1.55 var(--sans)}button,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.45}button:focus-visible{outline:3px solid #287db5;outline-offset:3px}svg{display:block;flex-shrink:0}button svg{pointer-events:none}[hidden]{display:none!important}
+.demo-bar{background:var(--ink);color:#f7ead2;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11px}.demo-bar strong{letter-spacing:.05em}.demo-tools{display:flex;align-items:center;gap:18px}.demo-tools span{opacity:.8}.reset{color:inherit;background:none;border:0;border-bottom:1px solid #aa9984;padding:3px 0;white-space:nowrap}
+.site-header{height:72px;border-bottom:1px solid #e4e8e4;display:flex;align-items:center;gap:30px;padding:0 30px}.reddit{font-size:30px;font-weight:800;letter-spacing:-1.4px;color:#ed4c22;display:flex;gap:10px;align-items:center}.reddit-mark{width:34px;height:34px;border-radius:50%;background:#ed4c22;color:white;font-size:23px;display:grid;place-items:center;letter-spacing:0}.search{margin:auto;max-width:460px;flex:1;background:#f2f5f2;border-radius:30px;padding:11px 20px;font-size:12px;color:#6b7d72}.user-avatar{height:32px;width:32px;background:#b7cda7;border-radius:50%}
+.layout{display:grid;grid-template-columns:170px minmax(0,1fr);max-width:1540px;margin:auto}.nav{padding:28px 18px;border-right:1px solid #e4e8e4;min-height:850px}.nav div{padding:12px 10px;margin-bottom:4px}.nav .on{border-radius:8px;background:#f0f4f0}.nav small{display:block;font:10px monospace;color:#819086;padding:25px 10px 10px;letter-spacing:.06em}.main{padding:30px 26px 80px;width:calc(100% - 466px);min-width:470px;max-width:800px}.byline{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{background:#254e40;color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:bold}.byline span{color:#718176}.post-title{font-size:28px;line-height:1.25;letter-spacing:-.6px;margin:20px 0 12px;color:#17271f}.tag{display:inline-block;background:#dbe6cd;border-radius:20px;font-size:11px;padding:3px 12px}.post-body{line-height:1.75;margin:20px 0;color:#34453b}.post-body h3{font-size:15px;margin:20px 0 8px}.post-body blockquote{margin:18px 0;border-left:3px solid #dce4de;padding:8px 14px;color:#627167}.post-stats{display:flex;gap:12px;margin:24px 0}.stat{background:#f2f5f2;border-radius:20px;padding:7px 15px;font-size:12px}
+.composer-wrap{position:relative}.composer{border:1px solid #a3afa4;border-radius:16px;padding:17px 18px 14px;background:white}.composer:focus-within{border-color:#365b45;box-shadow:0 0 0 2px #365b4514}.composer-title{display:flex;justify-content:space-between;align-items:center;color:#6f8074;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}.text-link{border:0;padding:4px 0;background:none;color:#486052;text-decoration:underline;text-underline-offset:3px;font-size:11px;text-transform:none;letter-spacing:normal;min-height:28px}.draft-view{font-size:14px;line-height:1.9;min-height:140px;white-space:pre-wrap;overflow-wrap:anywhere;color:#24382c}.draft-input{width:100%;min-height:154px;resize:vertical;border:0;outline:none;font-size:14px;line-height:1.9;color:#24382c}.composer-bottom{border-top:1px solid #edf0ed;display:flex;justify-content:space-between;gap:8px;align-items:center;padding-top:12px;margin-top:14px}.draft-status{font-size:11px;color:#748379}.post-button{border:0;background:#284e3f;color:white;border-radius:24px;padding:9px 20px;font-weight:bold;font-size:12px;min-height:38px}.post-button:hover{background:#173e2e}.restore{display:inline-flex;min-height:32px;align-items:center;margin-top:7px}.thread-caption{font-size:11px;color:#819084;margin:12px 0}.fries-anchor{position:absolute;right:-20px;top:12px;width:42px;height:46px;padding:4px;border:0;background:none;z-index:3;border-radius:10px}.fries-anchor:hover{background:#fff4dc}.entry-tooltip{display:none;position:absolute;right:-8px;bottom:calc(100% + 7px);white-space:nowrap;background:var(--cream);border:1.5px solid var(--ink);color:var(--red);border-radius:20px;padding:5px 12px;font-family:var(--display);font-size:12px;box-shadow:2px 2px var(--ink)}.fries-anchor:hover .entry-tooltip,.fries-anchor:focus-visible .entry-tooltip{display:block}.comments{border-top:1px solid #e6ebe6;margin-top:32px;padding-top:20px}.comment{display:flex;gap:12px;margin-top:18px}.comment .avatar{background:#bbd1ad;width:28px;height:28px;font-size:10px}.comment-main{flex:1;min-width:0}.comment-meta{font-size:11px;color:#819083;margin:1px 0 8px}.comment-text{font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.comment-actions{font-size:11px;color:#708076;margin-top:9px}.community{position:absolute;right:35px;top:150px;width:380px;padding:22px;background:#f5f7f4;border-radius:15px;color:#718174;z-index:-1}.community strong{color:#273a2f}
+.panel{position:fixed;width:430px;z-index:10;color:var(--ink);border:2px solid var(--ink);border-radius:16px;background:var(--paper);box-shadow:5px 6px var(--ink);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;isolation:isolate}.panel:before{content:"";position:absolute;left:-13px;top:var(--arrow-y,360px);width:21px;height:21px;background:var(--paper);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);z-index:-1}.masthead{flex:none;border-radius:13px 13px 0 0;background:var(--red);display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:72px;color:var(--cream)}.wordmark{font:900 italic 29px/1.3 var(--display);letter-spacing:-.5px}.close{margin-left:auto;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);height:32px;width:32px;padding:6px;color:var(--ink);display:grid;place-items:center}.close:hover{background:white}.checker{height:7px;flex:none;background:repeating-conic-gradient(var(--cream) 0 25%,var(--ink) 0 50%) 0 0/14px 14px}.mode-bar{padding:13px 16px 0;flex:none}.mode-switch{display:grid;grid-template-columns:1fr 1.25fr;border:1.5px solid var(--ink);border-radius:9px;padding:3px;background:#e9d8b9;gap:3px}.mode-tab{border:0;border-radius:5px;background:none;color:#69513c;min-height:37px;font-size:12px;font-weight:700}.mode-tab[aria-selected=true]{background:var(--cream);box-shadow:0 1px 3px #34271f26;color:var(--ink)}.new-label{font:9px monospace;background:var(--gold);padding:2px 4px;border-radius:3px;margin-left:3px;vertical-align:1px}.panel-scroll{padding:16px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c8ad7e transparent}.intro-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.display-title{font:900 italic 21px/1.35 var(--display);letter-spacing:-.4px;margin:0;color:var(--red)}.micro{font:700 10px/1.4 monospace;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}.small-copy{font-size:11px;color:var(--muted);line-height:1.6;margin:4px 0 12px}.tone-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 15px}.tone{position:relative;display:flex;align-items:center;gap:9px;min-height:50px;border:1.5px solid var(--ink);border-radius:9px;box-shadow:2px 3px var(--ink);padding:6px 10px;background:var(--peach);color:var(--ink);font:900 italic 15px/1.3 var(--display);text-align:left}.tone[data-tone=Warm]{background:var(--gold)}.tone[data-tone=Energetic]{background:#a63729;color:var(--cream)}.tone[data-tone=Playful]{background:var(--green);color:var(--cream)}.tone:hover{filter:brightness(1.06);box-shadow:3px 4px var(--ink)}.tone[aria-pressed=true]{box-shadow:1px 1px var(--ink)}.tone[aria-pressed=true]:after{content:"";position:absolute;right:6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:1px solid var(--ink);box-shadow:inset 0 0 0 2px var(--cream)}.tone svg{width:31px;height:31px}.tone-name{padding-right:6px}
+.draft-card{background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:12px;margin:0 0 13px}.draft-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.preview-text{font:14px/1.75 var(--body);white-space:pre-wrap;overflow-wrap:anywhere}.source-text{font:12px/1.65 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere}.phrase{border:0;background:#f6d77f7a;color:inherit;border-bottom:2px solid #ba8424;border-radius:3px;padding:1px 2px;margin:0;font:inherit;line-height:inherit;text-align:left;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}.phrase:hover,.phrase.active{background:#f2c653b8;border-bottom-color:var(--ink)}.phrase.active{box-shadow:0 0 0 1px #b98023}.accepted-word{background:#dce9d5;border-bottom:1px solid #587452;border-radius:2px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.voice-note{font-size:10px;color:var(--muted);border-top:1px dashed #d9c59f;margin-top:10px;padding-top:7px;line-height:1.6}.voice-note b{color:#547047}.progress-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px;font-size:10px;color:var(--muted)}.review-card{border:1.5px solid var(--ink);background:var(--cream);border-radius:10px;padding:13px;box-shadow:2px 3px #34271f14}.review-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.step-dots{display:flex;gap:5px}.dot{height:23px;min-width:23px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:50%;font-size:10px;padding:1px}.dot.active{background:var(--gold);border-color:var(--ink);color:var(--ink)}.dot.done{background:#dfe8d5;border-color:#66855a}.from{font:12px/1.55 var(--sans);color:#7a6650;text-decoration:line-through;text-decoration-color:#a38d71;margin-bottom:8px}.to{font:17px/1.5 var(--body);color:var(--green)}.why{font-size:11px;line-height:1.65;color:var(--muted);margin:10px 0 12px}.review-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.small-btn{border:1px solid var(--ink);border-radius:6px;background:var(--cream);color:var(--ink);font-size:11px;font-weight:600;min-height:36px;padding:7px 9px}.small-btn:hover{background:#eee0c4}.small-btn.accept{background:var(--green);color:var(--cream)}.small-btn.accept:hover{background:#294d36}.decision-list{display:grid;gap:5px;margin-top:10px}.decision{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted);padding:4px 0}.decision span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.decision .badge{font:9px monospace;color:var(--green);border:1px solid #b6c8aa;background:#e8efdf;border-radius:3px;padding:2px 4px;white-space:nowrap}.decision .badge.kept{color:var(--muted);background:#eee5d4;border-color:#d5c5a6}.decision button{background:none;border:0;text-decoration:underline;color:var(--muted);padding:3px;font-size:10px;min-height:24px}.completion{border:1px solid #b5c4a7;background:#e5ebdc;border-radius:9px;padding:16px}.completion h3{font:19px/1.4 var(--body);margin:0 0 6px;color:var(--green)}.completion p{font-size:12px;margin:0;color:#536548}.mode-foot{border-top:1px solid #d8c5a0;margin-top:15px;padding-top:12px}.primary{width:100%;min-height:45px;border:1.5px solid var(--ink);border-radius:8px;background:var(--red);color:var(--cream);box-shadow:2px 3px var(--ink);padding:8px 13px;display:flex;justify-content:space-between;align-items:center;font:900 italic 17px/1.4 var(--display)}.primary:hover{background:#94321f}.primary:disabled{box-shadow:none;background:#bbac94;color:#fffaf0}.foot-copy{font-size:10px;color:var(--muted);text-align:center;line-height:1.6;margin:9px 0 0}.receipt{border:1.5px solid var(--ink);background:var(--cream);padding:14px;margin:10px 0 14px;position:relative}.receipt-top{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #cbb388;padding-bottom:8px;margin-bottom:10px}.receipt-tag{color:var(--red);font-size:10px;font-weight:bold}.empty-rewrite{border:1px dashed var(--line);padding:20px 14px;border-radius:8px;text-align:center;color:var(--muted);font:14px/1.6 var(--body);margin-bottom:10px}.feedback{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:11px 18px;box-shadow:0 4px 20px #34271f20;border-radius:8px;font-size:12px;z-index:40;max-width:90vw}.guidance{margin-top:24px;padding:14px 16px;border:1px dashed #d7dcd6;border-radius:10px;background:#fafbf9;color:#728075;font-size:11px;line-height:1.8}.guidance strong{display:block;color:#536455;margin-bottom:4px}.section-label{font:10px monospace;text-transform:uppercase;color:#8b998f;letter-spacing:.08em}.mobile-backdrop{display:none}
+@media(max-width:1150px){.layout{grid-template-columns:100px minmax(0,1fr)}.nav{padding:20px 10px;font-size:12px}.nav div{padding:10px 3px}.nav small{padding-left:3px}.main{min-width:390px;width:calc(100% - 440px);padding:24px 20px}.panel{width:405px}.post-title{font-size:25px}.community{display:none}}
+@media(max-width:930px){.layout{display:block}.nav{display:none}.main{width:100%;min-width:0;max-width:760px;margin:auto;padding:24px 24px 70px}.panel{width:min(430px,calc(100vw - 24px));left:50%!important;top:50%!important;transform:translate(-50%,-50%);max-height:calc(100dvh - 28px)}.panel:before{display:none}.mobile-backdrop:not([hidden]){display:block;position:fixed;inset:0;background:#34271f44;z-index:9;backdrop-filter:blur(2px)}.fries-anchor{right:-9px;background:white}.search{display:none}.site-header{height:60px;padding:0 24px}.user-avatar{margin-left:auto}.demo-bar{padding:8px 16px;font-size:10px}.demo-tools span{display:none}.demo-tools{gap:7px}.post-title{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .14s,box-shadow .14s,filter .14s}.panel{animation:appear .18s ease-out}.accepted-word{animation:accepted .3s ease-out}@keyframes appear{from{opacity:0}to{opacity:1}}@keyframes accepted{from{background:#abc790}to{background:#dce9d5}}}
+</style></head><body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="icon-fries" viewBox="0 0 100 100"><g fill="#f3c651"><rect x="17" y="22" width="11" height="37" rx="3"/><rect x="31" y="13" width="11" height="45" rx="3"/><rect x="45" y="19" width="11" height="40" rx="3"/><rect x="59" y="11" width="11" height="47" rx="3"/><rect x="73" y="26" width="11" height="34" rx="3"/></g><path d="M11 44Q50 56 89 44L81 89Q50 97 19 89Z" fill="#34271f"/><path d="M16 50Q50 60 84 50L77 85Q50 92 23 85Z" fill="#bd432a"/><rect x="29" y="69" width="43" height="5" rx="2.5" fill="#fff0d3"/></symbol>
+<symbol id="icon-Casual" viewBox="0 0 100 100"><path d="M49 29C37 21 20 26 15 42C8 63 21 86 48 87C75 88 90 65 84 43C80 27 63 21 49 29Z" fill="#bd432a" stroke="#34271f" stroke-width="4"/><path d="M50 33Q48 21 57 14" fill="none" stroke="#34271f" stroke-width="4" stroke-linecap="round"/><path d="m50 33-19-1 9 7-6 5 13-2 5 8 5-9 12-3-10-4 2-6Z" fill="#75844c" stroke="#34271f" stroke-width="3" stroke-linejoin="round"/><path d="M25 50C21 59 24 69 30 73" fill="none" stroke="#fffaed" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="icon-Warm" viewBox="0 0 100 100"><path d="M30 42H70C70 47 79 48 79 56V82Q79 91 70 91H29Q20 91 20 82V56C20 48 30 47 30 42Z" fill="#34271f"/><path d="M33 46H67C67 51 75 51 75 57V82Q75 87 70 87H29Q24 87 24 82V57C24 51 33 51 33 46Z" fill="#e7b443"/><path d="M25 58H74V63Q67 59 67 66V72Q67 76 63 76Q59 76 59 72V66Q55 58 51 66V70Q51 74 47 74Q43 74 43 70V66Q39 58 35 66V67Q35 71 31 71Q27 71 27 67Z" fill="#be7b23"/><rect x="27" y="34" width="46" height="12" rx="4" fill="#34271f"/><rect x="31" y="38" width="38" height="4" rx="1" fill="#fffaed"/><rect x="40" y="16" width="40" height="5" rx="2.5" fill="#34271f"/><rect x="16" y="10" width="29" height="17" rx="8.5" fill="#34271f"/><path d="M23 15v7m7-7v7m7-7v7" fill="none" stroke="#e7b443" stroke-width="3" stroke-linecap="round"/><rect x="28" y="76" width="4" height="7" rx="2" fill="#fffaed"/></symbol>
+<symbol id="icon-Energetic" viewBox="0 0 100 100"><path d="M56 32C56 24 61 18 69 17" fill="none" stroke="#75844c" stroke-width="5" stroke-linecap="round"/><path d="M43 40C44 57 32 74 16 81C40 88 69 68 64 41Z" fill="#e17b3d" stroke="#34271f" stroke-width="4" stroke-linejoin="round"/><path d="M43 35C47 28 58 28 65 34L64 42Q53 39 43 42Z" fill="#75844c" stroke="#34271f" stroke-width="3"/><path d="M51 49C49 58 44 66 37 71" fill="none" stroke="#fffaed" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="icon-Playful" viewBox="0 0 100 100"><path d="M20 46C13 43 12 34 19 30C16 21 23 15 31 18C35 9 45 10 50 17C57 9 67 13 69 21C78 18 85 25 81 33C89 37 85 45 79 47Z" fill="#fffaed" stroke="#34271f" stroke-width="4" stroke-linejoin="round"/><path d="M26 30Q25 25 31 25Q37 25 36 30M46 36Q45 30 50 30Q56 30 55 36M62 27Q65 22 69 27" fill="none" stroke="#e7b443" stroke-width="4" stroke-linecap="round"/><path d="M22 48H78L71 88H29Z" fill="#fffaed" stroke="#34271f" stroke-width="4"/><path d="M31 49H40L42 86H35ZM59 49H68L64 86H56Z" fill="#bd432a"/><rect x="20" y="43" width="60" height="8" rx="3" fill="#fffaed" stroke="#34271f" stroke-width="3"/></symbol>
+</defs></svg>
+<div class="demo-bar"><strong>SIDE DISH / CONCEPT PREVIEW</strong><div class="demo-tools"><span>交互演示 · 预设措辞建议 · 不连接 AI</span><button class="reset" id="resetDemo">Reset demo ↺</button></div></div>
+<header class="site-header"><div class="reddit"><div class="reddit-mark">●</div>reddit</div><div class="search">Search in r/Btechtards</div><div class="user-avatar" aria-label="Your profile"></div></header>
+<div class="layout"><nav class="nav" aria-label="Demo navigation"><div class="on">⌂ &nbsp; Home</div><div>Popular</div><div>Explore</div><small>YOUR COMMUNITIES</small><div>r/Btechtards</div><div>r/GradSchool</div><div>r/udub</div></nav><main class="main">
+<div class="byline"><div class="avatar">B</div><div><strong>r/Btechtards · 1d ago</strong><br><span>Spiritual-Wear2800</span></div></div>
+<h1 class="post-title">From 0 to 6 international research internship offers in 10 days</h1><span class="tag">Academics</span>
+<div class="post-body"><p>A third-year engineering student shares how a round of outreach led to six research internship offers, despite having no prior lab experience.</p><h3>What made a difference?</h3><p>Looking for labs with active funding, writing specific emails, and showing a genuine interest in their work.</p><blockquote>An imperfect academic profile doesn’t have to stop you from reaching out.</blockquote></div>
+<div class="post-stats"><span class="stat">↑ &nbsp;286&nbsp; ↓</span><span class="stat">64 comments</span><span class="stat">↗ Share</span></div>
+<div class="composer-wrap" id="composerWrap"><section class="composer" aria-label="Your reply"><div class="composer-title"><span>Your reply</span><button class="text-link" id="editDraft">Edit draft</button></div><div class="draft-view" id="draftView"></div><textarea id="draftInput" class="draft-input" aria-label="Edit your reply" hidden></textarea><div class="composer-bottom"><span class="draft-status" id="draftStatus">Your words · English draft</span><button class="post-button" id="postReply">Comment</button></div></section><button class="fries-anchor" id="openPanel" aria-label="Open Side Dish" aria-expanded="true" aria-controls="sideDish"><svg viewBox="0 0 100 100" width="34" height="36" aria-hidden="true"><use href="#icon-fries"/></svg><span class="entry-tooltip">Add some flavour</span></button></div>
+<button id="restoreDraft" class="text-link restore" hidden>Restore original draft</button><p class="thread-caption">Demo thread. Comments stay in this preview.</p>
+<aside class="guidance" lang="zh-CN"><strong>试试这个新模式</strong>点击高亮短语，逐条选择 Accept 或 Keep mine。接受建议后可撤销；“sooo good!!” 和 “lol” 会保留。也可切换到 Full rewrite，比较两种改写方式。</aside>
+<section class="comments" id="comments" aria-label="Comments"><div class="section-label">Sort by: Best</div><article class="comment"><div class="avatar">c</div><div class="comment-main"><div class="comment-meta">curious_student · 2h ago</div><div class="comment-text">This is such a useful perspective. Finding the right people to learn from matters more than a perfect profile.</div><div class="comment-actions">↑ &nbsp; 18 &nbsp; ↓ &nbsp;&nbsp; Reply</div></div></article></section>
+</main></div><aside class="community"><strong>r/Btechtards</strong><p>A place for engineering students to share experiences, ask questions, and figure things out together.</p></aside>
+<div class="mobile-backdrop" id="backdrop" hidden></div>
+<section class="panel" id="sideDish" aria-label="Side Dish writing assistant"><header class="masthead"><svg viewBox="0 0 100 100" width="40" height="42" aria-hidden="true"><use href="#icon-fries"/></svg><div class="wordmark">Side Dish</div><button class="close" id="closePanel" aria-label="Close Side Dish"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header><div class="checker"></div>
+<div class="mode-bar"><div class="mode-switch" role="tablist" aria-label="Writing mode"><button class="mode-tab" role="tab" id="rewriteTab" aria-controls="modeContent" aria-selected="false" tabindex="-1" data-mode="rewrite">Full rewrite</button><button class="mode-tab" role="tab" id="suggestTab" aria-controls="modeContent" aria-selected="true" data-mode="suggest">Phrase suggestions <span class="new-label">NEW</span></button></div></div>
+<div class="panel-scroll" id="panelScroll"><div id="modeContent" role="tabpanel" aria-labelledby="suggestTab"></div></div></section>
+<div class="feedback" role="status" id="toast" hidden></div><div id="liveStatus" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+'use strict';
+const SAMPLE = "This is sooo good!! I'm also looking for a research internship but I don't have much experience yet. I'm kinda scared to email professors lol. How did you write your very first email?";
+const TONES = ['Casual','Warm','Energetic','Playful'];
+const REWRITES = {
+ Casual:"Nice, congrats! I’m looking for a research internship too, but I don’t have much experience and I’m nervous about emailing professors. What did you say in your first email?",
+ Warm:"I’m really glad it worked out for you. I’m looking for a research internship too, but with little experience, I feel nervous reaching out to professors. Would you mind sharing how you wrote your first email?",
+ Energetic:"Six offers!! That’s amazing! I’m looking for a research internship too! Very little experience, though. Still nervous about emailing professors! How did you write that first email?",
+ Playful:"Six offers? Okay, teach me your ways. I’m looking for a research internship too, but I have little experience and emailing professors still feels like a boss fight. What did you put in that first email?"
+};
+const PHRASES = [
+ {id:'experience',source:"don't have much experience yet",type:'A different framing',why:'A more positive way to describe the same experience. Your original works, too.',options:{Casual:'am still building up my research experience',Warm:'am still gaining research experience',Energetic:'am just getting started with research',Playful:'am still a research newbie'}},
+ {id:'outreach',source:'kinda scared to email professors',type:'A tone option',why:'A softer way to express the same hesitation. Keep the original if it sounds more like you.',options:{Casual:'a bit nervous about emailing professors',Warm:'a little hesitant to reach out to professors',Energetic:'still working up the courage to email professors',Playful:'treating that first email like a boss fight'}},
+ {id:'question',source:'How did you write your very first email?',type:'A more specific question',why:'Focus the question on the wording of that first email, while keeping your meaning.',options:{Casual:'What did you say in your very first email?',Warm:'Would you mind sharing how you wrote your very first email?',Energetic:'How did you kick off that very first email?!',Playful:'How did you get past the blank-email stage?'}}
+];
+let state, editing=false, toastTimer;
+const $ = id=>document.getElementById(id);
+const escapeHTML = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function analyse(text){return PHRASES.filter(p=>text.includes(p.source)).map(p=>({...p,status:'pending',chosen:null,acceptedTone:null}));}
+function reset(){state={mode:'suggest',tone:'Casual',rewriteTone:null,base:SAMPLE,committed:SAMPLE,items:analyse(SAMPLE),active:'experience',history:[],open:true};editing=false;$('draftInput').hidden=true;$('draftView').hidden=false;$('editDraft').textContent='Edit draft';$('restoreDraft').hidden=true;$('postReply').disabled=false;document.querySelectorAll('[data-posted]').forEach(n=>n.remove());render();}
+function composedDraft(){let text=state.base;for(const p of state.items)if(p.status==='accepted')text=text.replace(p.source,p.chosen);return text;}
+function snapshot(){return {items:state.items.map(p=>({...p,options:{...p.options}})),active:state.active};}
+function pending(){return state.items.filter(p=>p.status==='pending');}
+function counts(){return {accepted:state.items.filter(p=>p.status==='accepted').length,kept:state.items.filter(p=>p.status==='ignored').length};}
+function announce(text){$('liveStatus').textContent='';requestAnimationFrame(()=>{$('liveStatus').textContent=text;});}
+function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>{$('toast').hidden=true;},2800);announce(text);}
+function draftMarkup(text,preview){const parts=[];let offset=0;const matches=state.items.map(p=>({p,start:text.indexOf(p.source)})).filter(x=>x.start>=0).sort((a,b)=>a.start-b.start);for(const {p,start} of matches){parts.push(escapeHTML(text.slice(offset,start)));if(p.status==='accepted'&&preview)parts.push('<span class="accepted-word" title="Accepted '+escapeHTML(p.acceptedTone)+' suggestion">'+escapeHTML(p.chosen)+'</span>');else if(p.status==='pending')parts.push('<button class="phrase '+(p.id===state.active?'active':'')+'" data-phrase="'+p.id+'" aria-label="Review wording: '+escapeHTML(p.source)+'">'+escapeHTML(p.source)+'</button>');else parts.push(escapeHTML(p.source));offset=start+p.source.length;}parts.push(escapeHTML(text.slice(offset)));return parts.join('');}
+function toneButtons(){return '<div class="tone-list" role="group" aria-label="Flavour">'+TONES.map(t=>'<button class="tone" data-tone="'+t+'" aria-pressed="'+((state.mode==='rewrite'?state.rewriteTone:state.tone)===t)+'"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#icon-'+t+'"/></svg><span class="tone-name">'+t+'</span></button>').join('')+'</div>';}
+function decisionList(){const done=state.items.filter(p=>p.status!=='pending');if(!done.length)return '';return '<div class="decision-list" aria-label="Your decisions">'+done.map(p=>'<div class="decision"><span title="'+escapeHTML(p.source)+'">'+escapeHTML(p.source)+'</span><span class="badge '+(p.status==='ignored'?'kept':'')+'">'+(p.status==='accepted'?'ACCEPTED':'KEPT YOURS')+'</span><button data-revisit="'+p.id+'" aria-label="Revisit '+escapeHTML(p.source)+'">'+(p.status==='accepted'?'Undo':'Revisit')+'</button></div>').join('')+'</div>';}
+function renderSuggest(){const remaining=pending(),c=counts();let active=state.items.find(p=>p.id===state.active&&p.status==='pending');if(!active){active=remaining[0];state.active=active?active.id:null;}
+ let html='<div class="intro-row"><h2 class="display-title">Small edits. Still you.</h2><span class="micro">'+escapeHTML(state.tone)+'</span></div><p class="small-copy">Try a phrase. Keep the rest just as you wrote it.</p>'+toneButtons();
+ html+='<div class="draft-card"><div class="draft-card-top"><span class="micro">Your draft</span><span class="micro">'+(c.accepted?c.accepted+' edit'+(c.accepted>1?'s':'')+' accepted':'Your words')+'</span></div><div class="preview-text" id="suggestedDraft">'+draftMarkup(state.base,true)+'</div>';
+ if(state.base===SAMPLE)html+='<div class="voice-note"><b>Still you:</b> “sooo good!!” and “lol” stay untouched.</div>';
+ html+='</div><div class="progress-row"><span>'+(state.items.length?(state.items.length-remaining.length)+' of '+state.items.length+' reviewed':'No matching phrases')+'</span><button class="text-link" data-action="undo" '+(!state.history.length?'disabled':'')+' style="font-size:10px;min-height:22px">Undo last</button></div>';
+ if(active){html+='<article class="review-card"><div class="review-card-top"><span class="micro">'+escapeHTML(active.type)+'</span><div class="step-dots" aria-label="Suggestions">'+state.items.map((p,i)=>'<button class="dot '+(p.id===active.id?'active':'')+' '+(p.status!=='pending'?'done':'')+'" data-select="'+p.id+'" aria-label="'+(p.status==='pending'?'Review':'Revisit')+' suggestion '+(i+1)+'" '+(p.id===active.id?'aria-current="step"':'')+'>'+(p.status==='accepted'?'✓':p.status==='ignored'?'−':i+1)+'</button>').join('')+'</div></div><div class="from">'+escapeHTML(active.source)+'</div><div class="to">'+escapeHTML(active.options[state.tone])+'</div><p class="why">'+escapeHTML(active.why)+'</p><div class="review-actions"><button class="small-btn" data-action="ignore">Keep mine</button><button class="small-btn accept" data-action="accept">Accept phrase ✓</button></div></article>';}
+ else if(state.items.length){html+='<div class="completion"><h3>Your draft, your call.</h3><p>'+c.accepted+' '+(c.accepted===1?'change':'changes')+' accepted · '+c.kept+' '+(c.kept===1?'phrase':'phrases')+' kept as written.</p></div>';}
+ else html+='<div class="completion"><h3>No suggestions for this draft.</h3><p>This preview has preset phrase suggestions. Use Reset demo to try the sample again.</p></div>';
+ return html+decisionList()+'<div class="mode-foot"><button class="primary" data-action="apply-suggestions"><span>Add to reply</span><span aria-hidden="true">→</span></button><p class="foot-copy">Only accepted edits are added. Everything else stays yours.</p></div>';
+}
+function renderRewrite(){let html='<h2 class="display-title">Pick your flavour.</h2><p class="small-copy">A new take on your whole reply.</p><div class="draft-card"><div class="draft-card-top"><span class="micro">Your original</span><span class="micro">English</span></div><div class="source-text">'+escapeHTML(state.committed)+'</div></div>'+toneButtons();if(state.rewriteTone)html+='<div class="receipt"><div class="receipt-top"><span class="micro">Reply preview</span><span class="receipt-tag">'+state.rewriteTone+'</span></div><div class="preview-text">'+escapeHTML(REWRITES[state.rewriteTone])+'</div></div>';else html+='<div class="empty-rewrite">Choose a flavour to see a full rewrite.</div>';return html+'<div class="mode-foot"><button class="primary" data-action="apply-rewrite" '+(!state.rewriteTone?'disabled':'')+'><span>Add to reply</span><span aria-hidden="true">→</span></button></div>';}
+function renderMain(){const highlight=state.open&&state.mode==='suggest'&&state.committed===state.base&&!editing;$('draftView').innerHTML=highlight?draftMarkup(state.committed,false):escapeHTML(state.committed);$('draftStatus').textContent=state.committed===SAMPLE?'Your words · English draft':'Your draft · Ready to edit';$('restoreDraft').hidden=state.committed===SAMPLE;}
+function render(){const scroll=$('panelScroll').scrollTop;$('sideDish').hidden=!state.open;$('backdrop').hidden=!state.open;$('openPanel').setAttribute('aria-expanded',String(state.open));for(const b of document.querySelectorAll('[data-mode]')){const selected=b.dataset.mode===state.mode;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;}$('modeContent').setAttribute('aria-labelledby',state.mode==='suggest'?'suggestTab':'rewriteTab');$('modeContent').innerHTML=state.mode==='suggest'?renderSuggest():renderRewrite();$('panelScroll').scrollTop=scroll;renderMain();requestAnimationFrame(placePanel);}
+function placePanel(){if(!state.open||innerWidth<=930)return;const panel=$('sideDish'),a=$('openPanel').getBoundingClientRect();const top=Math.max(16,Math.min(a.top-245,innerHeight-panel.offsetHeight-16));const left=Math.min(a.right+19,innerWidth-panel.offsetWidth-18);panel.style.left=Math.max(16,left)+'px';panel.style.top=top+'px';panel.style.setProperty('--arrow-y',Math.max(85,Math.min(a.top+a.height/2-top-10,panel.offsetHeight-38))+'px');}
+function choosePhrase(id){const p=state.items.find(p=>p.id===id);if(!p)return;if(p.status!=='pending'){state.history.push(snapshot());p.status='pending';p.chosen=null;p.acceptedTone=null;}state.active=id;state.mode='suggest';state.open=true;render();requestAnimationFrame(()=>{$('modeContent').querySelector('.review-card')?.scrollIntoView({block:'nearest',behavior:'smooth'});});}
+function decide(accept){const p=state.items.find(p=>p.id===state.active&&p.status==='pending');if(!p)return;state.history.push(snapshot());p.status=accept?'accepted':'ignored';if(accept){p.chosen=p.options[state.tone];p.acceptedTone=state.tone;}state.active=pending()[0]?.id||null;render();announce(accept?'Phrase accepted. The rest of your wording is unchanged.':'Original phrase kept.');requestAnimationFrame(()=>{const b=$('modeContent').querySelector('[data-action="accept"]')||$('modeContent').querySelector('[data-action="apply-suggestions"]');b?.focus({preventScroll:true});});}
+function apply(text){state.committed=text;state.open=false;render();$('openPanel').focus({preventScroll:true});toast('Added to your draft. You can still edit before posting.');}
+function openPanel(){if(editing)finishEditing();if(state.committed!==state.base){state.base=state.committed;state.items=analyse(state.base);state.active=state.items[0]?.id||null;state.history=[];}state.open=true;render();$('closePanel').focus({preventScroll:true});}
+function closePanel(){state.open=false;render();$('openPanel').focus({preventScroll:true});}
+function finishEditing(){state.committed=$('draftInput').value.trim();state.base=state.committed;state.items=analyse(state.base);state.active=state.items[0]?.id||null;state.history=[];state.rewriteTone=null;editing=false;$('draftInput').hidden=true;$('draftView').hidden=false;$('editDraft').textContent='Edit draft';render();$('postReply').disabled=!state.committed;}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.phrase){choosePhrase(b.dataset.phrase);return;}if(b.dataset.select){choosePhrase(b.dataset.select);return;}if(b.dataset.revisit){choosePhrase(b.dataset.revisit);return;}if(b.dataset.mode){state.mode=b.dataset.mode;render();return;}if(b.dataset.tone){state.tone=b.dataset.tone;if(state.mode==='rewrite')state.rewriteTone=state.tone;render();return;}switch(b.dataset.action){case 'accept':decide(true);break;case 'ignore':decide(false);break;case 'undo':{const s=state.history.pop();if(s){state.items=s.items;state.active=s.active;render();announce('Last decision undone.');}break;}case 'apply-suggestions':apply(composedDraft());break;case 'apply-rewrite':if(state.rewriteTone)apply(REWRITES[state.rewriteTone]);break;}});
+$('resetDemo').addEventListener('click',()=>{reset();toast('Sample draft restored.');});$('openPanel').addEventListener('click',()=>state.open?closePanel():openPanel());$('closePanel').addEventListener('click',closePanel);$('backdrop').addEventListener('click',closePanel);
+$('editDraft').addEventListener('click',()=>{if(editing){finishEditing();return;}state.open=false;editing=true;render();$('draftInput').value=state.committed;$('draftInput').hidden=false;$('draftView').hidden=true;$('editDraft').textContent='Done editing';$('draftInput').focus();});
+$('restoreDraft').addEventListener('click',()=>{editing=false;$('draftInput').hidden=true;$('draftView').hidden=false;$('editDraft').textContent='Edit draft';state.committed=SAMPLE;state.base=SAMPLE;state.items=analyse(SAMPLE);state.active=state.items[0]?.id||null;state.history=[];state.rewriteTone=null;render();$('postReply').disabled=false;toast('Your original draft is back.');});
+$('postReply').addEventListener('click',()=>{if(editing)finishEditing();if(!state.committed.trim())return;const article=document.createElement('article');article.className='comment';article.dataset.posted='true';article.innerHTML='<div class="avatar" style="background:#365b45">Y</div><div class="comment-main"><div class="comment-meta">you · just now · demo only</div><div class="comment-text"></div><div class="comment-actions">↑ &nbsp; 1 &nbsp; ↓ &nbsp;&nbsp; Reply</div></div>';article.querySelector('.comment-text').textContent=state.committed;$('comments').insertBefore(article,$('comments').children[1]||null);state.open=false;render();article.scrollIntoView({block:'center',behavior:'smooth'});toast('Posted in this demo only.');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.open){e.preventDefault();closePanel();}if(e.target.matches('[role="tab"]')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();state.mode=e.key==='Home'?'rewrite':e.key==='End'?'suggest':state.mode==='suggest'?'rewrite':'suggest';render();$(state.mode==='suggest'?'suggestTab':'rewriteTab').focus();}if(e.key==='Tab'&&state.open&&innerWidth<=930){const items=[...$('sideDish').querySelectorAll('button:not(:disabled),[tabindex="0"]')].filter(n=>n.getClientRects().length),first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||!$('sideDish').contains(document.activeElement))){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
+window.addEventListener('resize',placePanel);window.addEventListener('scroll',placePanel,{passive:true});if(typeof ResizeObserver!=='undefined')new ResizeObserver(placePanel).observe($('sideDish'));
+reset();
+</script>
+<!-- Demo mode (side-dish.html?demo), used by the portfolio's Side Dish cover: the prototype taps through
+     its key features by itself. Each step clicks the real control, so the demo always matches the prototype.
+     ?demo&still shows one still frame instead (used to make the cover's placeholder image).
+     Without ?demo nothing here does anything. -->
+<style>
+html.demo .demo-bar, html.demo .guidance { display: none; }
+html.demo, html.demo body { overflow: hidden; scrollbar-width: none; }
+html.demo .panel-scroll { scrollbar-width: none; }
+html.demo .panel { top: 16px !important; }   /* top edge stays put; see placePanel below */
+html.demo .panel-scroll::-webkit-scrollbar { display: none; }
+.demo-tap {
+  position: fixed; z-index: 100; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; background: rgba(52, 39, 31, .16); box-shadow: 0 0 0 2px rgba(52, 39, 31, .75), 0 4px 12px rgba(0, 0, 0, .2);
+  pointer-events: none; opacity: 0; transform: scale(.6);
+  transition: opacity .25s ease, transform .18s ease, left .5s cubic-bezier(.3, .7, .2, 1), top .5s cubic-bezier(.3, .7, .2, 1);
+}
+.demo-tap.on { opacity: 1; transform: scale(1); }
+.demo-tap.on.press { transform: scale(.72); }
+.demo-fade { position: fixed; inset: 0; z-index: 200; background: #fff; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.demo-fade.on, html.demo-start .demo-fade { opacity: 1; }
+</style>
+<script>
+window.SIDEDISH_DEMO = /[?&]demo(=|&|$)/.test(location.search);
+if (window.SIDEDISH_DEMO) (function () {
+  // Never pull keyboard focus or scrolling away from the portfolio page showing the demo
+  HTMLElement.prototype.focus = function () {};
+  Element.prototype.scrollIntoView = function () {};
+  var dot = document.createElement('div'); dot.className = 'demo-tap'; document.body.appendChild(dot);
+  var fade = document.createElement('div'); fade.className = 'demo-fade'; document.body.appendChild(fade);
+  var $q = function (t) { return typeof t === 'string' ? document.querySelector(t) : t; };
+  // Keep the panel's top edge in one place: when its height changes (switching modes), only the bottom moves,
+  // so the panel never jumps under the camera. The pointer still lines up with the fries beside the reply box.
+  var place = placePanel;
+  placePanel = function () {
+    place();
+    if (!state.open) return;
+    var panel = $('sideDish'), a = $('openPanel').getBoundingClientRect();
+    panel.style.setProperty('--arrow-y', Math.max(85, Math.min(a.top + a.height / 2 - 16 - 10, panel.offsetHeight - 38)) + 'px');
+  };
+  // The prototype also re-places the panel whenever it resizes; this watcher runs after it and re-aims the pointer
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(function () { placePanel(); }).observe($('sideDish'));
+
+  // The tour starts on the same frame as the cover's still image (images/side-dish-still.jpg, made from
+  // ?demo&still): the panel open on Full rewrite with Casual picked, so the hand-over is seamless.
+  // Each loop also starts again from here, reset in place behind the white fade (no reload, so nothing flashes).
+  function fresh() {
+    reset();
+    state.mode = 'rewrite'; state.tone = state.rewriteTone = 'Casual';
+    $('panelScroll').scrollTop = 0;
+    render();
+    clearTimeout(toastTimer); $('toast').hidden = true;
+    window.scrollTo(0, 0);
+  }
+  fresh();
+  // Show the page once its fonts are in (or after 1.5s at most), so headings never change typeface mid-fade
+  var fontsIn = Promise.race([
+    Promise.all(['italic 900 29px Shrikhand', '14px "Bree Serif"'].map(function (f) { return document.fonts ? document.fonts.load(f) : null; })),
+    new Promise(function (done) { setTimeout(done, 1500); })
+  ]).catch(function () {});
+  function show() { return fontsIn.then(function () { requestAnimationFrame(function () { document.documentElement.classList.remove('demo-start'); }); }); }
+  if (/[?&]still(=|&|$)/.test(location.search)) { show(); return; }
+
+  // Opened on its own the demo just plays; inside the portfolio the cover says when to play or pause
+  var playing = window.parent === window;
+  window.addEventListener('message', function (e) {
+    if (e.data === 'sidedish-demo:play') playing = true;
+    else if (e.data === 'sidedish-demo:pause') playing = false;
+  });
+  // A wait that stands still while paused or while the tab is hidden
+  function wait(ms) {
+    return new Promise(function (done) {
+      var left = ms, last = Date.now();
+      (function tick() {
+        var now = Date.now();
+        if (playing && !document.hidden) left -= now - last;
+        last = now;
+        if (left <= 0) done(); else setTimeout(tick, Math.min(Math.max(left, 16), 100));
+      })();
+    });
+  }
+  // Camera: tell the portfolio cover where to zoom (fractions of the page's window), or to pull back out.
+  // A frame is only sent when it differs from the last one, and only a real move waits for the camera,
+  // so steps on the same spot follow each other without pauses.
+  function post(m) { try { if (window.parent !== window) window.parent.postMessage(m, '*'); } catch (e) {} }
+  var last = null;
+  function box(targets) {
+    var L = 1e9, T = 1e9, R = -1e9, B = -1e9;
+    [].concat(targets).forEach(function (t) {
+      var el = $q(t); if (!el) return;
+      var a = el.getBoundingClientRect(); L = Math.min(L, a.left); T = Math.min(T, a.top); R = Math.max(R, a.right); B = Math.max(B, a.bottom);
+    });
+    return R < L ? null : { x: (L + R) / 2 / innerWidth, y: (T + B) / 2 / innerHeight, w: (R - L) / innerWidth, h: (B - T) / innerHeight };
+  }
+  async function view(targets, settle) {
+    var f = box(targets); if (!f) return;
+    if (last && last !== 'wide' && Math.abs(f.x - last.x) < .015 && Math.abs(f.y - last.y) < .015 && Math.abs(f.w - last.w) < .05 && Math.abs(f.h - last.h) < .05) return;
+    last = f; f.sideDishDemo = 'focus'; post(f);
+    await wait(settle == null ? 1000 : settle);
+  }
+  async function wide(settle) { last = 'wide'; post({ sideDishDemo: 'wide' }); if (settle) await wait(settle); }
+  // Scrolling is animated here (not the browser's smooth scroll) so it always finishes before the camera looks
+  var ease = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  async function glide(get, set, to, ms) {
+    var from = get(); if (Math.abs(to - from) < 2) return;
+    for (var t = 16; t <= ms; t += 16) { await wait(16); set(from + (to - from) * ease(t / ms)); }
+    set(to);
+  }
+  // Bring el fully into view: scroll the panel's own list, or the page itself (never the portfolio around it)
+  async function reveal(target) {
+    var el = $q(target); if (!el) return;
+    var a = el.getBoundingClientRect(), list = el.closest('.panel-scroll');
+    if (list) {
+      var b = list.getBoundingClientRect(), to = list.scrollTop;
+      if (a.height > b.height - 24 || a.top < b.top + 12) to += a.top - b.top - 12;
+      else if (a.bottom > b.bottom - 12) to += a.bottom - b.bottom + 12;
+      else return;
+      to = Math.max(0, Math.min(to, list.scrollHeight - list.clientHeight));
+      await glide(function () { return list.scrollTop; }, function (v) { list.scrollTop = v; }, to, 600);
+    } else if (a.top < 40 || a.bottom > innerHeight - 40) {
+      var max = document.documentElement.scrollHeight - innerHeight;
+      await glide(function () { return scrollY; }, function (v) { window.scrollTo(0, v); }, Math.max(0, Math.min(max, scrollY + a.top - innerHeight / 2 + a.height / 2)), 700);
+    }
+  }
+  function centre(el) { var a = el.getBoundingClientRect(); return { x: a.left + a.width / 2, y: a.top + a.height / 2 }; }
+  // tap(target, pause after, what the camera frames first: selector(s), or nothing to stay put)
+  async function tap(target, after, frame) {
+    var el = $q(target);
+    if (!el) return;
+    await reveal(el);
+    if (frame) await view(frame);
+    var p = centre(el);
+    if (!dot.classList.contains('on')) {
+      dot.style.transition = 'none'; dot.style.left = p.x + 'px'; dot.style.top = p.y + 'px';
+      void dot.offsetWidth; dot.style.transition = '';
+      dot.classList.add('on'); await wait(380);
+    } else { dot.style.left = p.x + 'px'; dot.style.top = p.y + 'px'; await wait(520); }
+    dot.classList.add('press'); await wait(150);
+    el.click(); dot.classList.remove('press');
+    await wait(after == null ? 900 : after);
+  }
+  function lift() { dot.classList.remove('on'); }
+
+  async function tour() {
+    await wide();
+    await wait(1400);
+    // 1. Full rewrite: the flavours and the reply preview framed together; switching flavours keeps the camera still
+    await view(['.tone-list', '.receipt'], 1100);
+    await tap('.tone[data-tone="Energetic"]', 1900);
+    await tap('.tone[data-tone="Playful"]', 1900);
+    // 2. Phrase suggestions: small edits, one at a time; the user keeps the final say
+    await tap('#suggestTab', 700, ['.mode-bar', '.tone-list']);
+    await tap('.tone[data-tone="Warm"]', 300, ['.tone-list', '.draft-card']);
+    lift(); await wait(1500);
+    await reveal('.review-card');
+    await tap('[data-action="accept"]', 900, '.review-card');
+    await tap('[data-action="ignore"]', 900, '.review-card');
+    await tap('[data-action="accept"]', 700, '.review-card');
+    lift();
+    await reveal('.mode-foot');
+    await view(['.completion', '.mode-foot'], 1700);
+    // 3. Add the edits to the reply (the panel closes, so the camera goes straight to the reply box) and post it
+    // The camera heads for the reply box on the same beat as the click, while the page scrolls there underneath,
+    // instead of waiting on the empty spot where the panel was
+    await tap('[data-action="apply-suggestions"]', 0);
+    lift();
+    var cw = $q('#composerWrap'), ca = cw.getBoundingClientRect(), to = scrollY;
+    if (ca.top < 40 || ca.bottom > innerHeight - 40)
+      to = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, scrollY + ca.top - innerHeight / 2 + ca.height / 2));
+    var dy = to - scrollY;
+    last = { x: (ca.left + ca.right) / 2 / innerWidth, y: (ca.top + ca.bottom - 2 * dy) / 2 / innerHeight, w: ca.width / innerWidth, h: ca.height / innerHeight, sideDishDemo: 'focus' };
+    post(last);
+    await Promise.all([glide(function () { return scrollY; }, function (v) { window.scrollTo(0, v); }, to, 700), wait(1500)]);
+    await tap('#postReply', 500);
+    lift();
+    var posted = document.querySelector('[data-posted]');
+    if (posted) { await reveal(posted); await view(posted, 2200); }
+    await wide(1300);
+  }
+  // Loop: fade to white, reset the prototype to the start frame underneath, fade back in, play again
+  async function loop() {
+    await show();
+    for (;;) {
+      await tour();
+      fade.classList.add('on');
+      await wait(650);
+      lift(); last = null; fresh();
+      await wait(200);
+      fade.classList.remove('on');
+    }
+  }
+  try { if (window.parent !== window) window.parent.postMessage('sidedish-demo:ready', '*'); } catch (e) {}
+  loop();
+})();
+</script></body></html>
